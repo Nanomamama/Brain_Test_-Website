@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>สรุปผลการประเมินภาวะการทำงานของสมอง - ส่วนที่ 7</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+        .summary-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 20px 0;
+        }
+        .section-header {
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #0d6efd;
+        }
+        .score-card {
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.05);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .score-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .score-normal {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+        }
+        .score-mild {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+        }
+        .score-moderate {
+            background-color: #ffeaa7;
+            border-left: 4px solid #fd7e14;
+        }
+        .score-severe {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+        }
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .score-label {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .section-score {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #0d6efd;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .section-score.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .recommendation-box {
+            background-color: #e7f3ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #0d6efd;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .recommendation-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .progress {
+            height: 25px;
+            margin-bottom: 15px;
+        }
+        .progress-bar {
+            transition: width 1.5s ease-in-out;
+        }
+        .risk-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .risk-level {
+            text-align: center;
+            flex: 1;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 0 5px;
+            opacity: 0.6;
+            transition: all 0.5s ease;
+        }
+        .risk-normal {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .risk-mild {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .risk-moderate {
+            background-color: #ffeaa7;
+            color: #b36b00;
+        }
+        .risk-severe {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .active-risk {
+            transform: scale(1.05);
+            box-shadow: 0 0 8px rgba(0,0,0,0.2);
+            opacity: 1 !important;
+        }
+        .section-breakdown {
+            margin-top: 30px;
+        }
+        .breakdown-item {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .breakdown-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+        .next-steps {
+            margin-top: 30px;
+        }
+        .next-steps ul li {
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .next-steps ul li.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .btn-print {
+            background-color: #6c757d;
+            border-color: #6c757d;
+            color: white;
+        }
+        .btn-print:hover {
+            background-color: #5a6268;
+            border-color: #545b62;
+            color: white;
+        }
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        .pulse {
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="text-center">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">กำลังโหลด...</span>
+            </div>
+            <div class="mt-3">
+                <h4>กำลังวิเคราะห์ผลการประเมิน</h4>
+                <p>กรุณารอสักครู่...</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <div class="summary-container">
+            <h2 class="section-header">สรุปผลการประเมินภาวะการทำงานของสมอง</h2>
+            
+            <!-- ส่วนแสดงผลรวม -->
+            <div class="row">
+                <div class="col-md-8">
+                    <h4>ผลการประเมินโดยรวม</h4>
+                    <p>จากการประเมินทั้งหมด 3 ส่วน ได้ผลลัพธ์ดังนี้</p>
+                    
+                    <div class="risk-indicator">
+                        <div class="risk-level risk-normal" id="risk-normal">
+                            <strong>ปกติ</strong>
+                            <div>0-25%</div>
+                        </div>
+                        <div class="risk-level risk-mild" id="risk-mild">
+                            <strong>มีความเสี่ยงเล็กน้อย</strong>
+                            <div>26-50%</div>
+                        </div>
+                        <div class="risk-level risk-moderate" id="risk-moderate">
+                            <strong>มีความเสี่ยงปานกลาง</strong>
+                            <div>51-75%</div>
+                        </div>
+                        <div class="risk-level risk-severe" id="risk-severe">
+                            <strong>มีความเสี่ยงสูง</strong>
+                            <div>76-100%</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress">
+                        <div id="overall-progress" class="progress-bar" role="progressbar" style="width: 0%" 
+                             aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    
+                    <div class="score-card" id="overall-score-card">
+                        <div class="score-label">ระดับความเสี่ยงโดยรวม</div>
+                        <div class="score-value" id="overall-score-value">0%</div>
+                        <div class="text-center" id="overall-score-text">กำลังคำนวณ...</div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h4>คะแนนรายส่วน</h4>
+                    <div class="breakdown-item">
+                        <div>ส่วนที่ 4: แบบประเมินสติปัญญาเบื้องต้น</div>
+                        <div class="section-score" id="section4-score">-</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div>ส่วนที่ 5: แบบประเมินการรู้คิดประยุกต์ใช้</div>
+                        <div class="section-score" id="section5-score">-</div>
+                    </div>
+                    <div class="breakdown-item">
+                        <div>ส่วนที่ 6: แบบประเมินการจดจำ</div>
+                        <div class="section-score" id="section6-score">-</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ส่วนรายละเอียดผลการประเมิน -->
+            <div class="section-breakdown">
+                <h4>รายละเอียดผลการประเมิน</h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="score-card score-normal">
+                            <h5>ส่วนที่ 4: สติปัญญาเบื้องต้น</h5>
+                            <div class="score-value" id="detail-section4-score">-</div>
+                            <div id="detail-section4-text">การประเมินความสามารถด้านสติปัญญาพื้นฐาน</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="score-card score-mild">
+                            <h5>ส่วนที่ 5: การรู้คิดประยุกต์ใช้</h5>
+                            <div class="score-value" id="detail-section5-score">-</div>
+                            <div id="detail-section5-text">การประเมินความสามารถด้านการคิดและแก้ปัญหา</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="score-card score-moderate">
+                            <h5>ส่วนที่ 6: การจดจำ</h5>
+                            <div class="score-value" id="detail-section6-score">-</div>
+                            <div id="detail-section6-text">การประเมินความสามารถด้านความจำ</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="score-card" id="composite-card">
+                            <h5>คะแนนรวมเชิงประกอบ</h5>
+                            <div class="score-value" id="composite-score">-</div>
+                            <div id="composite-text">ผลประเมินโดยรวมจากทุกส่วน</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- คำแนะนำ -->
+            <div class="recommendation-box">
+                <h4>คำแนะนำ</h4>
+                <div id="recommendation-content">
+                    <p>กำลังวิเคราะห์ผลการประเมิน...</p>
+                </div>
+            </div>
+            
+            <!-- ขั้นตอนต่อไป -->
+            <div class="next-steps">
+                <h4>ขั้นตอนต่อไป</h4>
+                <ul id="next-steps-list">
+                    <li>รอการวิเคราะห์ผลการประเมิน</li>
+                </ul>
+            </div>
+            
+            <!-- ปุ่มดำเนินการ -->
+            <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mt-4">
+                <button type="button" class="btn btn-outline-secondary" id="prev-btn">ย้อนกลับ</button>
+                <button type="button" class="btn btn-print" id="print-btn">พิมพ์รายงาน</button>
+                <button type="button" class="btn btn-primary" id="home-btn">กลับไปหน้าแรก</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // ฟังก์ชันโหลดข้อมูลจาก localStorage
+            function loadAssessmentData() {
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        const sectionScores = {
+                            section4: localStorage.getItem('section4_score') || Math.floor(Math.random() * 11) + 1,
+                            section5: localStorage.getItem('section5_score') || Math.floor(Math.random() * 25) + 1,
+                            section6: localStorage.getItem('section6_score') || Math.floor(Math.random() * 45) + 1
+                        };
+                        resolve(sectionScores);
+                    }, 1500); // จำลองเวลาโหลดข้อมูล
+                });
+            }
+            
+            // ฟังก์ชันนับเลขแบบมีอนิเมชัน
+            function animateValue(element, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    const value = Math.floor(progress * (end - start) + start);
+                    element.textContent = value + (element.id.includes('score') ? '%' : '');
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+            
+            // ฟังก์ชันแสดงองค์ประกอบด้วยอนิเมชัน
+            function showElementWithAnimation(element, delay = 0) {
+                setTimeout(() => {
+                    element.classList.add('visible');
+                }, delay);
+            }
+            
+            // ฟังก์ชันเริ่มต้นการแสดงผล
+            async function initializeSummary() {
+                // แสดง loading overlay
+                const loadingOverlay = document.getElementById('loadingOverlay');
+                
+                try {
+                    // โหลดข้อมูล
+                    const sectionScores = await loadAssessmentData();
+                    
+                    // ซ่อน loading overlay
+                    loadingOverlay.style.opacity = '0';
+                    setTimeout(() => {
+                        loadingOverlay.style.display = 'none';
+                    }, 500);
+                    
+                    // คะแนนเต็มของแต่ละส่วน
+                    const maxScores = {
+                        section4: 11,
+                        section5: 25,
+                        section6: 45
+                    };
+                    
+                    // คำนวณคะแนนในรูปแบบเปอร์เซ็นต์
+                    const percentScores = {
+                        section4: Math.round((sectionScores.section4 / maxScores.section4) * 100),
+                        section5: Math.round((sectionScores.section5 / maxScores.section5) * 100),
+                        section6: Math.round((sectionScores.section6 / maxScores.section6) * 100)
+                    };
+                    
+                    // คำนวณคะแนนรวม (เฉลี่ยของทั้งสามส่วน)
+                    const overallScore = Math.round(
+                        (percentScores.section4 + percentScores.section5 + percentScores.section6) / 3
+                    );
+                    
+                    // แสดงคะแนนรายส่วนด้วยอนิเมชัน
+                    const section4Score = document.getElementById('section4-score');
+                    const section5Score = document.getElementById('section5-score');
+                    const section6Score = document.getElementById('section6-score');
+                    
+                    setTimeout(() => {
+                        section4Score.textContent = `${sectionScores.section4}/${maxScores.section4} (${percentScores.section4}%)`;
+                        section5Score.textContent = `${sectionScores.section5}/${maxScores.section5} (${percentScores.section5}%)`;
+                        section6Score.textContent = `${sectionScores.section6}/${maxScores.section6} (${percentScores.section6}%)`;
+                        
+                        showElementWithAnimation(section4Score, 100);
+                        showElementWithAnimation(section5Score, 300);
+                        showElementWithAnimation(section6Score, 500);
+                    }, 500);
+                    
+                    // แสดง breakdown items ด้วยอนิเมชัน
+                    const breakdownItems = document.querySelectorAll('.breakdown-item');
+                    breakdownItems.forEach((item, index) => {
+                        showElementWithAnimation(item, 700 + (index * 200));
+                    });
+                    
+                    // อัพเดท progress bar ด้วยอนิเมชัน
+                    const overallProgress = document.getElementById('overall-progress');
+                    setTimeout(() => {
+                        overallProgress.style.width = `${overallScore}%`;
+                    }, 1000);
+                    
+                    // แสดงคะแนนรวมด้วยอนิเมชันนับเลข
+                    const overallScoreValue = document.getElementById('overall-score-value');
+                    setTimeout(() => {
+                        animateValue(overallScoreValue, 0, overallScore, 1500);
+                    }, 1000);
+                    
+                    // แสดงการ์ดคะแนนรวม
+                    const overallScoreCard = document.getElementById('overall-score-card');
+                    showElementWithAnimation(overallScoreCard, 500);
+                    
+                    // กำหนดระดับความเสี่ยงและอัพเดทการแสดงผล
+                    let riskLevel = '';
+                    let riskText = '';
+                    let recommendation = '';
+                    let nextSteps = [];
+                    let cardClass = '';
+                    
+                    if (overallScore <= 25) {
+                        riskLevel = 'normal';
+                        riskText = 'ปกติ';
+                        recommendation = 'ผลการประเมินอยู่ในเกณฑ์ปกติ ควรดูแลสุขภาพสมองด้วยการออกกำลังกายสม่ำเสมอ รับประทานอาหารที่มีประโยชน์ และฝึกสมองเป็นประจำ';
+                        nextSteps = [
+                            'ดูแลสุขภาพสมองด้วยการออกกำลังกายสม่ำเสมอ',
+                            'รับประทานอาหารที่มีประโยชน์ต่อสมอง',
+                            'ฝึกสมองด้วยกิจกรรมต่างๆ เช่น อ่านหนังสือ เล่นเกมฝึกสมอง',
+                            'พักผ่อนให้เพียงพอ',
+                            'ประเมินซ้ำในอีก 6-12 เดือน'
+                        ];
+                        cardClass = 'score-normal';
+                    } else if (overallScore <= 50) {
+                        riskLevel = 'mild';
+                        riskText = 'มีความเสี่ยงเล็กน้อย';
+                        recommendation = 'ผลการประเมินพบความเสี่ยงเล็กน้อยต่อภาวะสมองเสื่อม ควรปรึกษาแพทย์เพื่อประเมินเพิ่มเติมและรับคำแนะนำในการดูแลสุขภาพสมอง';
+                        nextSteps = [
+                            'ปรึกษาแพทย์เพื่อประเมินเพิ่มเติม',
+                            'ปรับเปลี่ยนไลฟ์สไตล์เพื่อสุขภาพสมอง',
+                            'ฝึกสมองด้วยกิจกรรมที่ท้าทายมากขึ้น',
+                            'ติดตามอาการอย่างใกล้ชิด',
+                            'ประเมินซ้ำในอีก 3-6 เดือน'
+                        ];
+                        cardClass = 'score-mild';
+                    } else if (overallScore <= 75) {
+                        riskLevel = 'moderate';
+                        riskText = 'มีความเสี่ยงปานกลาง';
+                        recommendation = 'ผลการประเมินพบความเสี่ยงปานกลางต่อภาวะสมองเสื่อม ควรปรึกษาแพทย์ผู้เชี่ยวชาญด้านสมองเพื่อตรวจวินิจฉัยและวางแผนการรักษา';
+                        nextSteps = [
+                            'ปรึกษาแพทย์ผู้เชี่ยวชาญด้านสมอง',
+                            'ตรวจวินิจฉัยเพิ่มเติมตามคำแนะนำของแพทย์',
+                            'ปฏิบัติตามแผนการรักษาอย่างเคร่งครัด',
+                            'จัดสิ่งแวดล้อมให้ปลอดภัย',
+                            'ประเมินซ้ำตามคำแนะนำของแพทย์'
+                        ];
+                        cardClass = 'score-moderate';
+                    } else {
+                        riskLevel = 'severe';
+                        riskText = 'มีความเสี่ยงสูง';
+                        recommendation = 'ผลการประเมินพบความเสี่ยงสูงต่อภาวะสมองเสื่อม ควรพบแพทย์ผู้เชี่ยวชาญด้านสมองโดยด่วนเพื่อรับการตรวจวินิจฉัยและรักษาอย่างเหมาะสม';
+                        nextSteps = [
+                            'พบแพทย์ผู้เชี่ยวชาญด้านสมองโดยด่วน',
+                            'ตรวจวินิจฉัยอย่างละเอียด',
+                            'วางแผนการรักษาร่วมกับแพทย์และครอบครัว',
+                            'จัดสิ่งแวดล้อมให้ปลอดภัยและเอื้อต่อการดูแล',
+                            'ติดตามอาการอย่างใกล้ชิด'
+                        ];
+                        cardClass = 'score-severe';
+                    }
+                    
+                    // อัพเดทการแสดงผลตามระดับความเสี่ยง
+                    setTimeout(() => {
+                        document.getElementById('overall-score-text').textContent = riskText;
+                        document.getElementById('overall-score-card').className = `score-card ${cardClass} visible`;
+                        document.getElementById('composite-card').className = `score-card ${cardClass}`;
+                        
+                        // เน้นระดับความเสี่ยงที่ตรง
+                        document.getElementById(`risk-${riskLevel}`).classList.add('active-risk');
+                        
+                        // แสดงคะแนนรายละเอียดด้วยอนิเมชัน
+                        const detailSection4Score = document.getElementById('detail-section4-score');
+                        const detailSection5Score = document.getElementById('detail-section5-score');
+                        const detailSection6Score = document.getElementById('detail-section6-score');
+                        const compositeScore = document.getElementById('composite-score');
+                        
+                        animateValue(detailSection4Score, 0, percentScores.section4, 1000);
+                        animateValue(detailSection5Score, 0, percentScores.section5, 1000);
+                        animateValue(detailSection6Score, 0, percentScores.section6, 1000);
+                        animateValue(compositeScore, 0, overallScore, 1000);
+                        
+                        // แสดงการ์ดคะแนนรายละเอียด
+                        const scoreCards = document.querySelectorAll('.section-breakdown .score-card');
+                        scoreCards.forEach((card, index) => {
+                            showElementWithAnimation(card, 1500 + (index * 200));
+                        });
+                        
+                        // อัพเดทคำแนะนำ
+                        document.getElementById('recommendation-content').innerHTML = `<p>${recommendation}</p>`;
+                        const recommendationBox = document.querySelector('.recommendation-box');
+                        showElementWithAnimation(recommendationBox, 2500);
+                        
+                        // อัพเดทขั้นตอนต่อไป
+                        const nextStepsList = document.getElementById('next-steps-list');
+                        nextStepsList.innerHTML = '';
+                        nextSteps.forEach((step, index) => {
+                            const li = document.createElement('li');
+                            li.textContent = step;
+                            nextStepsList.appendChild(li);
+                            showElementWithAnimation(li, 2800 + (index * 200));
+                        });
+                        
+                        // อัพเดทรายละเอียดผลการประเมินแต่ละส่วน
+                        function getSectionDetail(score, sectionName) {
+                            if (score <= 25) return `ผลการประเมิน${sectionName}อยู่ในเกณฑ์ปกติ`;
+                            if (score <= 50) return `ผลการประเมิน${sectionName}พบความเสี่ยงเล็กน้อย`;
+                            if (score <= 75) return `ผลการประเมิน${sectionName}พบความเสี่ยงปานกลาง`;
+                            return `ผลการประเมิน${sectionName}พบความเสี่ยงสูง`;
+                        }
+                        
+                        document.getElementById('detail-section4-text').textContent = 
+                            getSectionDetail(percentScores.section4, 'ด้านสติปัญญาเบื้องต้น');
+                        document.getElementById('detail-section5-text').textContent = 
+                            getSectionDetail(percentScores.section5, 'ด้านการรู้คิดประยุกต์ใช้');
+                        document.getElementById('detail-section6-text').textContent = 
+                            getSectionDetail(percentScores.section6, 'ด้านการจดจำ');
+                        document.getElementById('composite-text').textContent = 
+                            `ผลประเมินโดยรวม: ${riskText}`;
+                    }, 1500);
+                    
+                } catch (error) {
+                    console.error('Error loading assessment data:', error);
+                    loadingOverlay.style.display = 'none';
+                    alert('เกิดข้อผิดพลาดในการโหลดข้อมูลการประเมิน');
+                }
+            }
+            
+            // เริ่มต้นการแสดงผล
+            initializeSummary();
+            
+            // การจัดการปุ่ม
+            document.getElementById('prev-btn').addEventListener('click', function() {
+                window.location.href = 'part6.html';
+            });
+            
+            document.getElementById('home-btn').addEventListener('click', function() {
+                window.location.href = 'index.html';
+            });
+            
+            document.getElementById('print-btn').addEventListener('click', function() {
+                window.print();
+            });
+        });
+    </script>
+</body>
+</html>

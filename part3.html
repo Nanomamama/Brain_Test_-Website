@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินสภาพแวดล้อมและการสนับสนุน - ส่วนที่ 3</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+            /* font-family: "Mitr", sans-serif; */
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 20px 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+        .section-header {
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #0d6efd;
+        }
+        .table th {
+            background-color: #0d6efd;
+            color: white;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .table td {
+            vertical-align: middle;
+        }
+        .question-text {
+            min-width: 250px;
+        }
+        .slider-cell {
+            padding: 15px;
+        }
+        .rating-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .slider-container {
+            padding: 0 15px;
+        }
+        .slider-value {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 5px;
+            min-height: 25px;
+            color: #0d6efd;
+        }
+        .btn-section {
+            margin-top: 20px;
+        }
+        .form-range {
+            width: 100%;
+        }
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- ส่วนที่ 3: แบบประเมินสภาพแวดล้อมและการสนับสนุน -->
+        <div class="form-container">
+            <div class="container-h1 bg-primary border border-primary text-center mb-1 p-3 rounded">   
+                <h2 class="section-header text-white">ส่วนที่ 3: แบบประเมินสภาพแวดล้อมและการสนับสนุน</h2>
+            </div>
+            <form id="section3-form">
+                <div id="question-body" class="row gy-3"></div>
+
+                <!-- ปุ่มนำทางและส่งข้อมูล -->
+                <div class="d-flex flex-column flex-md-row justify-content-between btn-section gap-3">
+                    <button type="button" class="btn btn-outline-secondary" id="prev-btn">ย้อนกลับ</button>
+                    <button type="button" class="btn btn-secondary" id="reset-btn">ล้างข้อมูล</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const questions = [
+                'ความปลอดภัยภายในบ้าน',
+                'ความสงบสุขของที่พักอาศัย',
+                'แสงสว่างภายในบ้าน',
+                'การระบายอากาศ',
+                'ความสะอาดของบ้าน',
+                'ความสะดวกในการเข้าถึงห้องน้ำ',
+                'ความสะดวกในการเดินทาง',
+                'ความใกล้ชิดกับสถานพยาบาล',
+                'การสนับสนุนจากคนในครอบครัว',
+                'การมีส่วนร่วมในกิจกรรมชุมชน'
+            ];
+
+            const container = document.getElementById('question-body');
+
+            function getRatingText(value) {
+                const ratings = {1: 'น้อย', 2: 'ปานกลาง', 3: 'มาก'};
+                return ratings[value] || '';
+            }
+
+            // render questions as responsive cards
+            questions.forEach((q, i) => {
+                const col = document.createElement('div');
+                col.className = 'col-12';
+
+                const card = document.createElement('div');
+                card.className = 'card p-3';
+
+                const row = document.createElement('div');
+                row.className = 'row align-items-center';
+
+                const numCol = document.createElement('div');
+                numCol.className = 'col-12 col-sm-1 text-sm-center mb-2 mb-sm-0 fw-bold';
+                numCol.textContent = i + 1;
+
+                const qCol = document.createElement('div');
+                qCol.className = 'col-12 col-sm-7';
+                qCol.innerHTML = `<div class="question-text">${q}</div>`;
+
+                const controlCol = document.createElement('div');
+                controlCol.className = 'col-12 col-sm-4';
+
+                const sliderContainer = document.createElement('div');
+                sliderContainer.className = 'slider-container';
+
+                const ratingScale = document.createElement('div');
+                ratingScale.className = 'rating-scale';
+                ratingScale.innerHTML = '<span>น้อย</span><span>ปานกลาง</span><span>มาก</span>';
+
+                const input = document.createElement('input');
+                input.type = 'range';
+                input.className = 'form-range';
+                input.min = 1;
+                input.max = 3;
+                input.step = 1;
+                input.name = 'q' + (i + 1);
+                input.value = 2;
+
+                const valueDisplay = document.createElement('div');
+                valueDisplay.className = 'slider-value';
+                valueDisplay.textContent = `${input.value} - ${getRatingText(parseInt(input.value))}`;
+
+                input.addEventListener('input', function() {
+                    valueDisplay.textContent = `${this.value} - ${getRatingText(parseInt(this.value))}`;
+                });
+
+                sliderContainer.appendChild(ratingScale);
+                sliderContainer.appendChild(input);
+                sliderContainer.appendChild(valueDisplay);
+                controlCol.appendChild(sliderContainer);
+
+                row.appendChild(numCol);
+                row.appendChild(qCol);
+                row.appendChild(controlCol);
+                card.appendChild(row);
+                col.appendChild(card);
+                container.appendChild(col);
+            });
+
+            const sliders = container.querySelectorAll('input[type="range"]');
+
+            function validateForm() { return true; }
+
+            function updateSubmitButton() {
+                const submitBtn = document.getElementById('submit-btn');
+                submitBtn.disabled = !validateForm();
+            }
+
+            updateSubmitButton();
+
+            // submit -> save and go to part4
+            document.getElementById('section3-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (!validateForm()) {
+                    alert('กรุณาตอบคำถามทั้งหมดก่อนส่งแบบประเมิน');
+                    return;
+                }
+
+                const formData = {};
+                sliders.forEach(slider => {
+                    formData[slider.name] = { value: slider.value, text: getRatingText(parseInt(slider.value)) };
+                });
+
+                console.log('ข้อมูลที่บันทึก:', formData);
+                alert('บันทึกข้อมูลส่วนที่ 3 เรียบร้อยแล้ว');
+                window.location.href = 'part4.html';
+            });
+
+            // prev -> part2
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) prevBtn.addEventListener('click', () => window.location.href = 'part2.html');
+
+            // reset -> set sliders to default (2)
+            const resetBtn = document.getElementById('reset-btn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function() {
+                    sliders.forEach(slider => {
+                        slider.value = 2;
+                        const display = slider.parentElement.querySelector('.slider-value');
+                        if (display) display.textContent = `${slider.value} - ${getRatingText(parseInt(slider.value))}`;
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>

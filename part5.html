@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินการรู้คิดประยุกต์ใช้จาก MoCA - Thai version</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+            /* font-family: "Mitr", sans-serif; */
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .section-header {
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #0d6efd;
+        }
+
+        .question-container {
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 0 6px rgba(0,0,0,0.03);
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #0d6efd;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .answer-input {
+            margin-left: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .radio-yn {
+            display: inline-flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-left: 8px;
+        }
+        @media (max-width: 576px) {
+            .answer-input { margin-left: 0; }
+            .form-control { width: 100% !important; }
+            .radio-group { gap: .5rem; }
+        }
+
+        .form-control {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+        .form-check-label {
+            margin-left: 5px;
+            font-size: 1.25rem;
+        }
+        .radio-group {
+            margin-left: 25px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .form-check {
+            margin-bottom: 5px;
+        }
+
+        .btn-section {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .score-display {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .form-control {
+            width: 200px;
+            padding: 5px;
+            margin-left: 10px;
+            font-size: 16px;
+        }
+        
+        .modal-score {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            color: #0d6efd;
+            margin: 20px 0;
+        }
+        
+        .score-message {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .fill-question-note {
+            font-size: 0.9rem;
+            color: #6c757d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <div class="form-container">
+            <div class="container-h1 bg-primary border border-primary text-center mb-1 p-3 rounded">   
+                <h2 class="section-header text-white">ส่วนที่ 5: แบบประเมินการรู้คิดประยุกต์ใช้จาก MoCA - Thai version</h2>
+            </div>
+
+            <form id="moca-form">
+                <!-- คำถามที่ 1 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">1.</span> คุณสามารถบอกวัน เดือน ปี และวันในสัปดาห์ได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q1" id="q1_yes" value="1">
+                            <label class="form-check-label" for="q1_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q1" id="q1_no" value="0">
+                            <label class="form-check-label" for="q1_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 2 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">2.</span> คุณสามารถจำชื่อ 5 คนที่เพิ่งแนะนำตัวกับคุณได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q2" id="q2_yes" value="1">
+                            <label class="form-check-label" for="q2_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q2" id="q2_no" value="0">
+                            <label class="form-check-label" for="q2_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 3 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">3.</span> คุณสามารถนับถอยหลังจาก 100 โดยลบทีละ 7 ได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q3" id="q3_yes" value="1">
+                            <label class="form-check-label" for="q3_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q3" id="q3_no" value="0">
+                            <label class="form-check-label" for="q3_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 4 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">4.</span> กรุณาเติมคำในประโยคต่อไปนี้: "หมาเห่าเพราะ_____"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q4_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q4" id="q4_yes" value="1">
+                                <label class="form-check-label" for="q4_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q4" id="q4_no" value="0">
+                                <label class="form-check-label" for="q4_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <!-- คำถามที่ 5 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">5.</span> คุณสามารถบอกเวลาจากนาฬิกาอนาล็อกได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q5" id="q5_yes" value="1">
+                            <label class="form-check-label" for="q5_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q5" id="q5_no" value="0">
+                            <label class="form-check-label" for="q5_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 6 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">6.</span> คุณสามารถเขียนประโยคที่มีความหมายสมบูรณ์ 1
+                        ประโยคได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q6" id="q6_yes" value="1">
+                            <label class="form-check-label" for="q6_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q6" id="q6_no" value="0">
+                            <label class="form-check-label" for="q6_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 7 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">7.</span> กรุณาเติมคำในประโยคต่อไปนี้: "แมวไล่_____"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q7_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q7" id="q7_yes" value="1">
+                                <label class="form-check-label" for="q7_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q7" id="q7_no" value="0">
+                                <label class="form-check-label" for="q7_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <!-- คำถามที่ 8 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">8.</span> คุณสามารถจดจำชื่อของบุคคล 3
+                        คนที่เพิ่งแนะนำตัวไปได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q8" id="q8_yes" value="1">
+                            <label class="form-check-label" for="q8_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q8" id="q8_no" value="0">
+                            <label class="form-check-label" for="q8_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 9 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">9.</span> คุณสามารถเรียงลำดับภาพเหตุการณ์ให้ถูกต้องได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q9" id="q9_yes" value="1">
+                            <label class="form-check-label" for="q9_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q9" id="q9_no" value="0">
+                            <label class="form-check-label" for="q9_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 10 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">10.</span> กรุณาเติมคำในประโยคต่อไปนี้: "ต้นไม้เติบโตเพราะมี_____"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q10_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q10" id="q10_yes" value="1">
+                                <label class="form-check-label" for="q10_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q10" id="q10_no" value="0">
+                                <label class="form-check-label" for="q10_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <!-- คำถามที่ 11 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">11.</span> คุณสามารถติดตามคำแนะนำหลายขั้นตอนและทำตามได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q11" id="q11_yes" value="1">
+                            <label class="form-check-label" for="q11_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q11" id="q11_no" value="0">
+                            <label class="form-check-label" for="q11_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 12 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">12.</span>
+                        คุณสามารถเปรียบเทียบสิ่งของสองสิ่งและหาความเหมือนกันได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q12" id="q12_yes" value="1">
+                            <label class="form-check-label" for="q12_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q12" id="q12_no" value="0">
+                            <label class="form-check-label" for="q12_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 13 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">13.</span> กรุณาเติมคำในประโยคต่อไปนี้: "ฝนตกฟ้าคะนอง _____"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q13_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q13" id="q13_yes" value="1">
+                                <label class="form-check-label" for="q13_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q13" id="q13_no" value="0">
+                                <label class="form-check-label" for="q13_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <!-- คำถามที่ 14 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">14.</span> คุณสามารถจำเลข 5 ตัวที่เพิ่งบอกคุณได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q14" id="q14_yes" value="1">
+                            <label class="form-check-label" for="q14_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q14" id="q14_no" value="0">
+                            <label class="form-check-label" for="q14_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 15 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">15.</span> คุณสามารถคำนวณจำนวนเงินทอนจากการซื้อของได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q15" id="q15_yes" value="1">
+                            <label class="form-check-label" for="q15_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q15" id="q15_no" value="0">
+                            <label class="form-check-label" for="q15_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 16 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">16.</span> กรุณาเติมคำในประโยคต่อไปนี้: "ตื่นเช้ามา ฉัน ______"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q16_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q16" id="q16_yes" value="1">
+                                <label class="form-check-label" for="q16_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q16" id="q16_no" value="0">
+                                <label class="form-check-label" for="q16_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <!-- คำถามที่ 17 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">17.</span>
+                        คุณสามารถแยกความแตกต่างระหว่างรูปวาดสองรูปที่คล้ายกันได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q17" id="q17_yes" value="1">
+                            <label class="form-check-label" for="q17_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q17" id="q17_no" value="0">
+                            <label class="form-check-label" for="q17_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 18 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">18.</span> คุณสามารถอ่านและเข้าใจบทความสั้นๆ ได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q18" id="q18_yes" value="1">
+                            <label class="form-check-label" for="q18_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q18" id="q18_no" value="0">
+                            <label class="form-check-label" for="q18_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 19 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">19.</span> กรุณาเติมคำในประโยคต่อไปนี้: "เมื่อหิว ฉันจะ _____"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q19_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q19" id="q19_yes" value="1">
+                                <label class="form-check-label" for="q19_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q19" id="q19_no" value="0">
+                                <label class="form-check-label" for="q19_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <!-- คำถามที่ 20 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">20.</span> คุณสามารถเชื่อมโยงเหตุการณ์ในอดีตกับปัจจุบันได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q20" id="q20_yes" value="1">
+                            <label class="form-check-label" for="q20_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q20" id="q20_no" value="0">
+                            <label class="form-check-label" for="q20_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 21 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">21.</span> คุณสามารถใช้เหตุผลในการแก้ปัญหาได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q21" id="q21_yes" value="1">
+                            <label class="form-check-label" for="q21_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q21" id="q21_no" value="0">
+                            <label class="form-check-label" for="q21_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 22 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">22.</span> กรุณาเติมคำในประโยคต่อไปนี้: "ก่อนออกจากบ้าน ฉันต้อง
+                        _____"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q22_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q22" id="q22_yes" value="1">
+                                <label class="form-check-label" for="q22_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q22" id="q22_no" value="0">
+                                <label class="form-check-label" for="q22_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <!-- คำถามที่ 23 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">23.</span> คุณสามารถแยกเสียงพูดออกจากเสียงรบกวนได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q23" id="q23_yes" value="1">
+                            <label class="form-check-label" for="q23_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q23" id="q23_no" value="0">
+                            <label class="form-check-label" for="q23_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 24 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">24.</span> คุณสามารถติดตามเรื่องราวจากบทสนทนายาวๆ ได้หรือไม่?
+                    </div>
+                    <div class="radio-group">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q24" id="q24_yes" value="1">
+                            <label class="form-check-label" for="q24_yes">ใช่</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q24" id="q24_no" value="0">
+                            <label class="form-check-label" for="q24_no">ไม่ใช่</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- คำถามที่ 25 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">25.</span> กรุณาเติมคำในประโยคต่อไปนี้: "ตอนกลางคืน ฉันมักจะ
+                        _____"
+                    </div>
+                    <div class="answer-input">
+                        <input type="text" class="form-control" name="q25_text">
+                        <div class="radio-yn">
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q25" id="q25_yes" value="1">
+                                <label class="form-check-label" for="q25_yes">ใช่</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="q25" id="q25_no" value="0">
+                                <label class="form-check-label" for="q25_no">ไม่ใช่</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="fill-question-note"></div>
+                </div>
+
+                <div class="d-flex flex-column flex-md-row justify-content-between btn-section gap-3">
+                    <button type="button" class="btn btn-outline-secondary" id="prev-btn">ย้อนกลับ</button>
+                    <button type="button" class="btn btn-secondary" id="reset-btn">ล้างข้อมูล</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
+                </div>
+
+                <div class="score-display" id="score-display"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับแสดงผลคะแนน -->
+    <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resultModalLabel">ผลการประเมิน MoCA</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="score-message">
+                        <p>คุณได้คะแนนรวม:</p>
+                    </div>
+                    <div class="modal-score" id="modalTotalScore">0</div>
+                    <p class="text-center text-muted">จากคะแนนเต็ม 25 คะแนน</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+                    <button type="button" class="btn btn-primary" id="modal-next-btn">ไปส่วนถัดไป</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // คำนวณเมื่อส่งฟอร์ม และแสดง Modal
+        document.getElementById('moca-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            let score = 0;
+
+            // นับเฉพาะ radio buttons ที่มีค่าเป็น 1 (ใช่)
+            const radioQuestions = document.querySelectorAll('#moca-form input[type="radio"]:checked');
+            radioQuestions.forEach(question => {
+                if (question.value === '1') {
+                    score += 1;
+                }
+            });
+
+            // แสดงคะแนนใน Modal
+            document.getElementById('modalTotalScore').textContent = score;
+            
+            // แสดง Modal
+            const resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+            resultModal.show();
+        });
+
+        // ปุ่มล้างข้อมูล
+        const resetBtn = document.getElementById('reset-btn');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', function () {
+                document.getElementById('moca-form').reset();
+                document.getElementById('score-display').innerHTML = '';
+            });
+        }
+
+        // ปุ่มย้อนกลับ -> part4
+        const prevBtn = document.getElementById('prev-btn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+                window.location.href = 'part4.html';
+            });
+        }
+
+        // ปุ่มไปส่วนถัดไปใน Modal
+        const modalNextBtn = document.getElementById('modal-next-btn');
+        if (modalNextBtn) {
+            modalNextBtn.addEventListener('click', function () {
+                window.location.href = 'part6.html';
+            });
+        }
+
+        // ฟังก์ชันตรวจสอบว่าผู้ตอบได้ตอบคำถามทั้งหมด (เฉพาะ radio buttons)
+        function validateForm() {
+            // ตรวจสอบ radio buttons ทั้งหมด (25 ข้อ)
+            for (let i = 1; i <= 25; i++) {
+                const radioGroup = document.querySelectorAll(`input[name="q${i}"]`);
+                let isAnswered = false;
+                
+                for (let j = 0; j < radioGroup.length; j++) {
+                    if (radioGroup[j].checked) {
+                        isAnswered = true;
+                        break;
+                    }
+                }
+                
+                if (!isAnswered) {
+                    return false;
+                }
+            }
+            
+            return true;
+        }
+
+        // ฟังก์ชันแสดงสถานะการกรอกข้อมูล
+        function updateSubmitButton() {
+            const submitBtn = document.getElementById('submit-btn');
+            if (!submitBtn) return;
+            if (validateForm()) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'บันทึกและไปส่วนถัดไป';
+            } else {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'กรุณาตอบคำถามทั้งหมด';
+            }
+        }
+
+        // ผูกอีเวนต์ให้ radio buttons ในฟอร์ม
+        const radioButtons = document.querySelectorAll('#moca-form input[type="radio"]');
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', updateSubmitButton);
+        });
+
+        // เรียกครั้งแรกเพื่อตั้งสถานะปุ่ม
+        updateSubmitButton();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบสอบถามข้อมูลทั่วไป - ส่วนที่ 1</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+            /* font-family: "Mitr", sans-serif; */
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px 0;
+        }
+
+        .section-header {
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #0d6efd;
+        }
+
+        .question-number {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .form-check-label {
+            margin-left: 5px;
+            font-size: 1.25rem;
+        }
+
+        .other-input {
+            margin-left: 10px;
+            width: 200px;
+            display: inline-block;
+        }
+
+        .number-input {
+            width: 80px;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-section {
+            margin-top: 20px;
+        }
+
+        .required::after {
+            content: " *";
+            color: red;
+        }
+
+        .time-input {
+            width: 100px;
+            display: inline-block;
+        }
+
+        .conditional-field {
+            margin-left: 20px;
+            padding-left: 15px;
+            border-left: 2px solid #dee2e6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- ส่วนที่ 1: แบบสอบถามข้อมูลทั่วไป -->
+        <div class="form-container">
+            <div class="container-h1 bg-primary border border-primary text-center mb-1 p-3 rounded">
+                <h2 class="section-header text-white">ส่วนที่ 1: แบบสอบถามข้อมูลทั่วไป</h2>
+            </div>
+            
+            <form id="section1-form">
+                <!-- ข้อ 1: เพศ -->
+                <div class="card a mb-3 p-3 d-flex">
+                    <div class="question-number">1. เพศ (gender)</div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender" id="female" value="1">
+                        <label class="form-check-label" for="female">(1) หญิง</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="gender" id="male" value="2">
+                        <label class="form-check-label" for="male">(2) ชาย</label>
+                    </div>
+                </div>
+
+                <!-- ข้อ 2: อายุ -->
+                <div class="card a mb-3 p-3">
+                    <div class="question-number">2. อายุ (age)</div>
+
+                    <div class="d-flex align-items-center mt-2">
+                        <input type="number" class="form-control number-input" name="age" min="1" max="120" required
+                            style="width: 120px;">
+                        <span class="ms-2">ปี</span>
+                    </div>
+                </div>
+
+
+                <!-- ข้อ 3: น้ำหนักและส่วนสูง -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">3. น้ำหนักตัว</div>
+                    <!-- น้ำหนัก -->
+                    <div class="d-flex align-items-center mt-2">
+                        <input type="number" class="form-control number-input" placeholder="น้ำหนัก" name="weight"
+                            min="1" max="200" style="width: 120px;">
+                        <span class="ms-2">กิโลกรัม</span>
+                    </div>
+                    <!-- ส่วนสูง -->
+                    <div class="d-flex align-items-center mt-2">
+                        <input type="number" class="form-control number-input" placeholder="ส่วนสูง" name="height"
+                            min="1" max="250" style="width: 120px;">
+                        <span class="ms-2">เซนติเมตร</span>
+                    </div>
+                </div>
+
+                <!-- ข้อ 4: ศาสนา -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">4. ท่านนับถือศาสนาอะไร</div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="religion" id="buddhism" value="1">
+                        <label class="form-check-label" for="buddhism">(1) พุทธ</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="religion" id="christian" value="2">
+                        <label class="form-check-label" for="christian">(2) คริสต์</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="religion" id="islam" value="3">
+                        <label class="form-check-label" for="islam">(3) อิสลาม</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="religion" id="other-religion" value="4">
+                        <label class="form-check-label" for="other-religion">(4) อื่นๆ</label>
+                        <input type="text" class="form-control other-input" name="religion-other"
+                            id="religion-other-text" disabled>
+                    </div>
+                </div>
+
+                <!-- ข้อ 5: ระดับการศึกษา -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">5. ระดับการศึกษา</div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="no-education" value="1">
+                        <label class="form-check-label" for="no-education">(1) ไม่ได้เรียน</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="primary" value="2">
+                        <label class="form-check-label" for="primary">(2) ประถมศึกษา</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="secondary" value="3">
+                        <label class="form-check-label" for="secondary">(3) มัธยมศึกษา</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="vocational-cert" value="4">
+                        <label class="form-check-label" for="vocational-cert">(4) ปวช.</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="vocational-diploma" value="6">
+                        <label class="form-check-label" for="vocational-diploma">(6) ปวส./อนุปริญญา</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="bachelor" value="7">
+                        <label class="form-check-label" for="bachelor">(7) ปริญญาตรี</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="master" value="8">
+                        <label class="form-check-label" for="master">(8) สูงกว่าปริญญาตรี</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="education" id="other-education" value="9">
+                        <label class="form-check-label" for="other-education">(9) อื่นๆ (ระบุ)</label>
+                        <input type="text" class="form-control other-input" name="education-other"
+                            id="education-other-text" disabled>
+                    </div>
+                </div>
+
+                <!-- ข้อ 6: สถานภาพ -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">6. สถานภาพ</div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="single" value="1">
+                                <label class="form-check-label" for="single">(1) โสด</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="married" value="2">
+                                <label class="form-check-label" for="married">(2) สมรส</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="divorced" value="3">
+                                <label class="form-check-label" for="divorced">(3) หย่าร้าง</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="widowed" value="4">
+                                <label class="form-check-label" for="widowed">(4) หม้าย</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="separated" value="5">
+                                <label class="form-check-label" for="separated">(5) แยกกันอยู่</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="status" id="other-status" value="6">
+                                <label class="form-check-label" for="other-status">(6) อื่นๆ (ระบุ)</label>
+                                <input type="text" class="form-control other-input" name="status-other"
+                                    id="status-other-text" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 7: กิจกรรมช่วงเวลาว่าง -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">7. กิจกรรมช่วงเวลาว่าง</div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="leisure[]" id="cleaning"
+                                    value="1">
+                                <label class="form-check-label" for="cleaning">(1) ทำความสะอาดบริเวณบ้าน</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="leisure[]" id="tv" value="2">
+                                <label class="form-check-label" for="tv">(2) ดูโทรทัศน์</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="leisure[]" id="phone" value="3">
+                                <label class="form-check-label" for="phone">(3) เล่นโทรศัพท์มือถือ</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="leisure[]" id="pets" value="4">
+                                <label class="form-check-label" for="pets">(4) เลี้ยงสัตว์</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="leisure[]" id="walking" value="5">
+                                <label class="form-check-label" for="walking">(5) ไปเดินเล่น</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="leisure[]" id="social" value="6">
+                                <label class="form-check-label" for="social">(6) เข้าสังคมกับเพื่อนบ้าน</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="leisure[]" id="other-leisure"
+                                    value="7">
+                                <label class="form-check-label" for="other-leisure">(7) อื่นๆ (ระบุ)</label>
+                                <input type="text" class="form-control other-input" name="leisure-other"
+                                    id="leisure-other-text" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 8: รายได้ -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">8. รายได้ (เฉลี่ยต่อเดือน)</div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <input type="number" class="form-control mb-2" name="income-amount" placeholder="บาท">
+
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="income-range" id="income1" value="1">
+                                <label class="form-check-label" for="income1">(1) น้อยกว่าหรือเท่ากับ 5,000 บาท</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="income-range" id="income2" value="2">
+                                <label class="form-check-label" for="income2">(2) 5,001 - 10,000 บาท</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="income-range" id="income3" value="3">
+                                <label class="form-check-label" for="income3">(3) 10,001 - 15,000 บาท</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="income-range" id="income4" value="4">
+                                <label class="form-check-label" for="income4">(4) 15,001 - 20,000 บาท</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="income-range" id="income5" value="5">
+                                <label class="form-check-label" for="income5">(5) 20,001 - 25,000 บาท</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="income-range" id="income6" value="6">
+                                <label class="form-check-label" for="income6">(6) มากกว่า 25,000 บาท</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 9: ประวัติครอบครัว -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">9.
+                        มีบุคคลในครอบครัวของท่านที่อยู่บ้านหลังโดยสายเลือดป่วยด้วยโรคอัลไซเมอร์ ภาวะสมองเสื่อม
+                        โรคพาร์กินสัน โรคหลอดเลือดสมอง โรคเยื่อหุ้มสมองอักเสบ และโรคสมองอักเสบ เป็นต้น หรือไม่</div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="family-history" id="no-family-history"
+                            value="1">
+                        <label class="form-check-label" for="no-family-history">(1) ไม่มี</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="family-history" id="has-family-history"
+                            value="2">
+                        <label class="form-check-label" for="has-family-history">(2) มี จำนวน</label>
+                        <input type="number" class="form-control number-input ms-2" name="family-count"
+                            id="family-count" min="1" disabled>
+                        <span>คน ป่วยเป็นโรค</span>
+                        <br>
+                        <input type="text" class="form-control other-input ms-2" name="family-disease"
+                            id="family-disease" disabled>
+                    </div>
+                </div>
+
+                <!-- ข้อ 10-11: เวลาเข้านอนและตื่นนอน (24 ชั่วโมง) -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">10. เวลาเข้านอนหลับพักผ่อน</div>
+                    <div class="row g-2 align-items-center">
+                        <div class="col-auto">
+                            <label class="visually-hidden" for="bedtime_hour">ชั่วโมง</label>
+                            <select class="form-select time-input" name="bedtime_hour" id="bedtime_hour">
+                                <option value="">ชั่วโมง</option>
+                            </select>
+                        </div>
+                        <div class="col-auto">
+                            <label class="visually-hidden" for="bedtime_min">นาที</label>
+                            <select class="form-select time-input" name="bedtime_min" id="bedtime_min">
+                                <option value="">นาที</option>
+                            </select>
+                        </div>
+                        <div class="col-auto">น.</div>
+                    </div>
+
+                    <div class="mt-2">
+                        <div class="question-number">11. เวลาตื่นนอน</div>
+                        <div class="row g-2 align-items-center">
+                            <div class="col-auto">
+                                <label class="visually-hidden" for="wakeup_hour">ชั่วโมง</label>
+                                <select class="form-select time-input" name="wakeup_hour" id="wakeup_hour">
+                                    <option value="">ชั่วโมง</option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                <label class="visually-hidden" for="wakeup_min">นาที</label>
+                                <select class="form-select time-input" name="wakeup_min" id="wakeup_min">
+                                    <option value="">นาที</option>
+                                </select>
+                            </div>
+                            <div class="col-auto">น.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 12: การสูบบุหรี่ -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">12. การสูบบุหรี่</div>
+                    <div class="mt-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="smoking" id="smoke-daily" value="daily">
+                            <label class="form-check-label" for="smoke-daily">สูบบุหรี่ทุกวัน</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="smoking" id="smoke-sometimes" value="sometimes">
+                            <label class="form-check-label" for="smoke-sometimes">สูบบุหรี่เป็นบางวัน</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="smoking" id="smoke-never" value="never">
+                            <label class="form-check-label" for="smoke-never">ไม่สูบบุหรี่เลย</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 13: การดื่มแอลกอฮอล์ -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">13. การดื่มแอลกอฮอล์</div>
+                    <div class="mt-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="alcohol" id="alcohol-daily" value="daily">
+                            <label class="form-check-label" for="alcohol-daily">ดื่มทุกวัน</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="alcohol" id="alcohol-sometimes" value="sometimes">
+                            <label class="form-check-label" for="alcohol-sometimes">ดื่มเป็นบางวันหรือร่วมงานสังสรรค์สังคม</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="alcohol" id="alcohol-never" value="never">
+                            <label class="form-check-label" for="alcohol-never">ไม่ดื่มเลย</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 14: การออกกำลังกาย -->
+                <div class="card mb-3 p-3">
+                    <div class="question-number">14. การออกกำลังกาย</div>
+                    <div class="mt-2">
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="exercise" id="exercise-daily" value="daily">
+                            <label class="form-check-label" for="exercise-daily">ออกกำลังกายทุกวัน</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="exercise" id="exercise-sometimes" value="sometimes">
+                            <label class="form-check-label" for="exercise-sometimes">ออกกำลังกายเป็นบางวัน</label>
+                        </div>
+                        <div class="form-check form-check-inline">
+                            <input class="form-check-input" type="radio" name="exercise" id="exercise-never" value="never">
+                            <label class="form-check-label" for="exercise-never">ไม่ออกกำลังกาย</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ปุ่มส่งข้อมูล -->
+                <div class="d-flex flex-column flex-md-row justify-content-between btn-section gap-3">
+                    <button type="button" class="btn btn-secondary" id="reset-btn">ล้างข้อมูล</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // เปิด/ปิดช่องกรอกข้อมูล "อื่นๆ" เมื่อเลือกตัวเลือก "อื่นๆ"
+        document.addEventListener('DOMContentLoaded', function () {
+            // ศาสนา
+            document.getElementById('other-religion').addEventListener('change', function () {
+                document.getElementById('religion-other-text').disabled = !this.checked;
+            });
+
+            // การศึกษา
+            document.getElementById('other-education').addEventListener('change', function () {
+                document.getElementById('education-other-text').disabled = !this.checked;
+            });
+
+            // สถานภาพ
+            document.getElementById('other-status').addEventListener('change', function () {
+                document.getElementById('status-other-text').disabled = !this.checked;
+            });
+
+            // กิจกรรม
+            document.getElementById('other-leisure').addEventListener('change', function () {
+                document.getElementById('leisure-other-text').disabled = !this.checked;
+            });
+
+            // ประวัติครอบครัว
+            document.getElementById('has-family-history').addEventListener('change', function () {
+                const familyCount = document.getElementById('family-count');
+                const familyDisease = document.getElementById('family-disease');
+                familyCount.disabled = !this.checked;
+                familyDisease.disabled = !this.checked;
+
+                if (!this.checked) {
+                    familyCount.value = '';
+                    familyDisease.value = '';
+                }
+            });
+
+            document.getElementById('no-family-history').addEventListener('change', function () {
+                if (this.checked) {
+                    document.getElementById('family-count').disabled = true;
+                    document.getElementById('family-disease').disabled = true;
+                    document.getElementById('family-count').value = '';
+                    document.getElementById('family-disease').value = '';
+                }
+            });
+
+            // ล้างฟอร์ม
+            document.getElementById('reset-btn').addEventListener('click', function () {
+                document.getElementById('section1-form').reset();
+
+                // ปิดช่องอื่นๆ ทั้งหมด
+                document.getElementById('religion-other-text').disabled = true;
+                document.getElementById('education-other-text').disabled = true;
+                document.getElementById('status-other-text').disabled = true;
+                document.getElementById('leisure-other-text').disabled = true;
+                document.getElementById('family-count').disabled = true;
+                document.getElementById('family-disease').disabled = true;
+                // รีเซ็ตค่าช่องเวลา 24 ชั่วโมง (selects)
+                const timeFields = ['bedtime_hour', 'bedtime_min', 'wakeup_hour', 'wakeup_min'];
+                timeFields.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
+            });
+
+            // ส่งฟอร์ม
+            document.getElementById('section1-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                // ตรวจสอบความถูกต้องของข้อมูล
+                const age = document.querySelector('input[name="age"]').value;
+                if (!age) {
+                    alert('กรุณากรอกอายุ');
+                    return;
+                }
+
+                // ในทางปฏิบัติควรบันทึกข้อมูลและนำไปส่วนถัดไป
+                alert('บันทึกข้อมูลส่วนที่ 1 เรียบร้อยแล้ว');
+                // window.location.href = 'section2.html'; // ไปยังส่วนที่ 2
+            });
+
+            // ฟังก์ชันตรวจสอบฟอร์มแบบพื้นฐาน (ตรวจอย่างน้อยอายุ)
+            function validateForm() {
+                const age = document.querySelector('input[name="age"]');
+                if (!age || !age.value) return false;
+                return true;
+            }
+
+            // สร้างตัวเลือกชั่วโมง/นาทีแบบไดนามิกเพื่อไม่ต้องเขียน <option> เยอะๆ ใน HTML
+            function populateTimeSelects() {
+                function pad(n) { return n.toString().padStart(2, '0'); }
+                const hourIds = ['bedtime_hour', 'wakeup_hour'];
+                const minIds = ['bedtime_min', 'wakeup_min'];
+
+                hourIds.forEach(id => {
+                    const sel = document.getElementById(id);
+                    if (!sel) return;
+                    // เก็บตัวเลือกเริ่มต้นไว้ (placeholder) แล้วเพิ่ม 0-23
+                    sel.innerHTML = '<option value="">ชั่วโมง</option>';
+                    for (let h = 0; h < 24; h++) {
+                        const opt = document.createElement('option');
+                        opt.value = h;
+                        opt.textContent = pad(h);
+                        sel.appendChild(opt);
+                    }
+                });
+
+                minIds.forEach(id => {
+                    const sel = document.getElementById(id);
+                    if (!sel) return;
+                    sel.innerHTML = '<option value="">นาที</option>';
+                    for (let m = 0; m < 60; m++) {
+                        const opt = document.createElement('option');
+                        opt.value = m;
+                        opt.textContent = pad(m);
+                        sel.appendChild(opt);
+                    }
+                });
+            }
+
+            // เรียกเมื่อโหลด DOM เพื่อเติมตัวเลือก
+            populateTimeSelects();
+
+            // ฟังก์ชันแสดงสถานะการกรอกข้อมูล
+            function updateSubmitButton() {
+                const submitBtn = document.getElementById('submit-btn');
+                if (!submitBtn) return;
+                if (validateForm()) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'บันทึกและไปส่วนถัดไป';
+                } else {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'กรุณาตอบคำถามทั้งหมด';
+                }
+            }
+
+            // เรียกใช้ตอนโหลดและผูกอีเวนต์ให้ inputs/ selects
+            updateSubmitButton();
+            const controls = document.querySelectorAll('#section1-form input, #section1-form select');
+            controls.forEach(c => c.addEventListener('change', updateSubmitButton));
+        });
+    </script>
+</body>
+
+</html>

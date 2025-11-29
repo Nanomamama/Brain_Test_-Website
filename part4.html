@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แบบประเมินสติปัญญาเบื้องต้นประยุกต์ใช้จาก - ส่วนที่ 4</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+
+        body {
+            font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
+            /* font-family: "Mitr", sans-serif; */
+            background-color: #f8f9fa;
+            line-height: 1.6;
+
+        }
+
+        .form-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            margin: 20px 0;
+
+        }
+
+        .section-header {
+            border-bottom: 2px solid #0d6efd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            color: #0d6efd;
+        }
+
+        .question-container {
+            margin-bottom: 15px;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            background-color: #ffffff;
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.03);
+        }
+
+        .question-number {
+            font-weight: bold;
+            color: #0d6efd;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            margin-bottom: 10px;
+            font-size: 1.25rem;
+            font-weight: 800;
+        }
+
+        .answer-input {
+            margin-top: 1rem;
+            margin-left: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .radio-yn {
+            display: inline-flex;
+            gap: 0.5rem;
+            align-items: center;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 576px) {
+            .question-text {
+                font-size: 1rem;
+            }
+
+            .answer-input {
+                margin-left: 0;
+            }
+
+            .form-control {
+                width: 100% !important;
+            }
+        }
+
+        .form-control {
+            width: auto;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        .radio-group {
+            margin-left: 25px;
+        }
+
+        .form-check {
+            margin-bottom: 5px;
+        }
+
+        .btn-section {
+            margin-top: 20px;
+        }
+
+        /* สไตล์สำหรับ Modal ใหม่ */
+        .modal-score {
+            font-size: 3rem;
+            font-weight: bold;
+            text-align: center;
+            color: #0d6efd;
+            margin: 20px 0;
+        }
+
+        .score-message {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <!-- ส่วนที่ 4: แบบประเมินสติปัญญาเบื้องต้น -->
+        <div class="form-container">
+            <div class="container-h1 bg-primary border border-primary text-center mb-1 p-3 rounded">   
+                <h2 class="section-header text-white">ส่วนที่ 4: แบบประเมินสติปัญญาเบื้องต้นประยุกต์ใช้จาก MMSE-Thai 2002</h2>
+            </div>
+            <form id="section4-form">
+                <!-- ข้อ 1 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">1.</span>
+                        เมื่อเช้ากินข้าวตอนกี่โมงระบุเวลาโดยประมาณได้ เวลา
+                        <div class="answer-input">
+                            <input type="text" class="form-control" name="q1" placeholder="ชั่วโมง:นาที"
+                                inputmode="numeric" maxlength="5" style="width: 120px;">
+                            <div class="radio-yn">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q1_yesno" id="q1_yes"
+                                        value="ใช่">
+                                    <label class="form-check-label" for="q1_yes">ใช่</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q1_yesno" id="q1_no"
+                                        value="ไม่ใช่">
+                                    <label class="form-check-label" for="q1_no">ไม่ใช่</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 2 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">2.</span>
+                        เดือนที่มีจำนวน 30 วัน ใน 1 ปี มีจำนวนกี่เดือน
+                        <div class="answer-input">
+                            <input type="number" class="form-control" name="q2" placeholder="จำนวนเดือน" min="0"
+                                max="12" style="width: 120px;">
+                            เดือน
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 3 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">3.</span>
+                        การนับเลข 1 3 5 ____ 9 ____ 13 เลขใดหายไป
+                        <div class="answer-input">
+                            <input type="number" class="form-control" name="q3a" placeholder="เลขแรก" min="1" max="20"
+                                style="width: 120px;">
+                            และ
+                            <input type="number" class="form-control" name="q3b" placeholder="เลขที่สอง" min="1"
+                                max="20" style="width: 120px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 4 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">4.</span>
+                        ท่านสามารถพูดได้กี่ภาษา
+                        <div class="answer-input">
+                            <input type="number" class="form-control" name="q4" placeholder="จำนวนภาษา" min="1" max="10"
+                                style="width: 100px;">
+                            ภาษา
+                            <div class="radio-yn">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q4_yesno" id="q4_yes"
+                                        value="ใช่">
+                                    <label class="form-check-label" for="q4_yes">ใช่</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q4_yesno" id="q4_no"
+                                        value="ไม่ใช่">
+                                    <label class="form-check-label" for="q4_no">ไม่ใช่</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 5 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">5.</span>
+                        กรุงเทพมหานครเป็นจังหวัดหนึ่งของประเทศไทยใช้หรือไม่?
+                    </div>
+                    <div class="radio-group d-flex">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="q5" id="q5_yes" value="ใช่">
+                            <label class="form-check-label" for="q5_yes">
+                                ใช่
+                            </label>
+                        </div>
+                        <div class="form-check ms-3">
+                            <input class="form-check-input" type="radio" name="q5" id="q5_no" value="ไม่ใช่">
+                            <label class="form-check-label" for="q5_no">
+                                ไม่ใช่
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 6 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">6.</span>
+                        วันนี้เป็นวัน
+                        <div class="answer-input">
+                            <select class="form-control" name="q6" style="width: 220px;">
+                                <option value="">-- โปรดเลือกวันในสัปดาห์ --</option>
+                                <option value="อาทิตย์">อาทิตย์</option>
+                                <option value="จันทร์">จันทร์</option>
+                                <option value="อังคาร">อังคาร</option>
+                                <option value="พุธ">พุธ</option>
+                                <option value="พฤหัสบดี">พฤหัสบดี</option>
+                                <option value="ศุกร์">ศุกร์</option>
+                                <option value="เสาร์">เสาร์</option>
+                            </select>
+                            <span style="margin-left:8px;">(วันในสัปดาห์)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 7 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">7.</span>
+                        เดือนนี้คือเดือน
+                        <div class="answer-input">
+                            <select class="form-control" name="q7" style="width: 220px;">
+                                <option value="">-- โปรดเลือกเดือน --</option>
+                                <option value="มกราคม">มกราคม</option>
+                                <option value="กุมภาพันธ์">กุมภาพันธ์</option>
+                                <option value="มีนาคม">มีนาคม</option>
+                                <option value="เมษายน">เมษายน</option>
+                                <option value="พฤษภาคม">พฤษภาคม</option>
+                                <option value="มิถุนายน">มิถุนายน</option>
+                                <option value="กรกฎาคม">กรกฎาคม</option>
+                                <option value="สิงหาคม">สิงหาคม</option>
+                                <option value="กันยายน">กันยายน</option>
+                                <option value="ตุลาคม">ตุลาคม</option>
+                                <option value="พฤศจิกายน">พฤศจิกายน</option>
+                                <option value="ธันวาคม">ธันวาคม</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 8 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">8.</span>
+                        จังหวัดที่คุณอยู่ตอนนี้คือ
+                        <div class="answer-input">
+                            <select class="form-control" name="q8" style="width: 150px;">
+                                <option value="">-- โปรดเลือกจังหวัด --</option>
+                                <option value="กรุงเทพมหานคร">กรุงเทพมหานคร</option>
+                                <option value="กระบี่">กระบี่</option>
+                                <option value="กาญจนบุรี">กาญจนบุรี</option>
+                                <option value="กาฬสินธุ์">กาฬสินธุ์</option>
+                                <option value="กำแพงเพชร">กำแพงเพชร</option>
+                                <option value="ขอนแก่น">ขอนแก่น</option>
+                                <option value="จันทบุรี">จันทบุรี</option>
+                                <option value="ฉะเชิงเทรา">ฉะเชิงเทรา</option>
+                                <option value="ชลบุรี">ชลบุรี</option>
+                                <option value="ชัยนาท">ชัยนาท</option>
+                                <option value="ชัยภูมิ">ชัยภูมิ</option>
+                                <option value="ชุมพร">ชุมพร</option>
+                                <option value="ตรัง">ตรัง</option>
+                                <option value="ตราด">ตราด</option>
+                                <option value="ตาก">ตาก</option>
+                                <option value="นครนายก">นครนายก</option>
+                                <option value="นครปฐม">นครปฐม</option>
+                                <option value="นครพนม">นครพนม</option>
+                                <option value="นครราชสีมา">นครราชสีมา</option>
+                                <option value="นครศรีธรรมราช">นครศรีธรรมราช</option>
+                                <option value="นครสวรรค์">นครสวรรค์</option>
+                                <option value="นราธิวาส">นราธิวาส</option>
+                                <option value="น่าน">น่าน</option>
+                                <option value="นนทบุรี">นนทบุรี</option>
+                                <option value="บึงกาฬ">บึงกาฬ</option>
+                                <option value="บุรีรัมย์">บุรีรัมย์</option>
+                                <option value="ประจวบคีรีขันธ์">ประจวบคีรีขันธ์</option>
+                                <option value="ปทุมธานี">ปทุมธานี</option>
+                                <option value="ปราจีนบุรี">ปราจีนบุรี</option>
+                                <option value="ปัตตานี">ปัตตานี</option>
+                                <option value="พระนครศรีอยุธยา">พระนครศรีอยุธยา</option>
+                                <option value="พะเยา">พะเยา</option>
+                                <option value="พังงา">พังงา</option>
+                                <option value="พัทลุง">พัทลุง</option>
+                                <option value="พิจิตร">พิจิตร</option>
+                                <option value="พิษณุโลก">พิษณุโลก</option>
+                                <option value="เพชรบุรี">เพชรบุรี</option>
+                                <option value="เพชรบูรณ์">เพชรบูรณ์</option>
+                                <option value="แพร่">แพร่</option>
+                                <option value="พะเยา">พะเยา</option>
+                                <option value="ภูเก็ต">ภูเก็ต</option>
+                                <option value="มหาสารคาม">มหาสารคาม</option>
+                                <option value="มุกดาหาร">มุกดาหาร</option>
+                                <option value="แม่ฮ่องสอน">แม่ฮ่องสอน</option>
+                                <option value="ยโสธร">ยโสธร</option>
+                                <option value="ยะลา">ยะลา</option>
+                                <option value="ร้อยเอ็ด">ร้อยเอ็ด</option>
+                                <option value="ระนอง">ระนอง</option>
+                                <option value="ระยอง">ระยอง</option>
+                                <option value="ราชบุรี">ราชบุรี</option>
+                                <option value="ลพบุรี">ลพบุรี</option>
+                                <option value="ลำปาง">ลำปาง</option>
+                                <option value="ลำพูน">ลำพูน</option>
+                                <option value="เลย">เลย</option>
+                                <option value="ศรีสะเกษ">ศรีสะเกษ</option>
+                                <option value="สกลนคร">สกลนคร</option>
+                                <option value="สงขลา">สงขลา</option>
+                                <option value="สตูล">สตูล</option>
+                                <option value="สมุทรปราการ">สมุทรปราการ</option>
+                                <option value="สมุทรสงคราม">สมุทรสงคราม</option>
+                                <option value="สมุทรสาคร">สมุทรสาคร</option>
+                                <option value="สระแก้ว">สระแก้ว</option>
+                                <option value="สระบุรี">สระบุรี</option>
+                                <option value="สิงห์บุรี">สิงห์บุรี</option>
+                                <option value="สุโขทัย">สุโขทัย</option>
+                                <option value="สุพรรณบุรี">สุพรรณบุรี</option>
+                                <option value="สุราษฎร์ธานี">สุราษฎร์ธานี</option>
+                                <option value="สุรินทร์">สุรินทร์</option>
+                                <option value="หนองคาย">หนองคาย</option>
+                                <option value="หนองบัวลำภู">หนองบัวลำภู</option>
+                                <option value="อำนาจเจริญ">อำนาจเจริญ</option>
+                                <option value="อุดรธานี">อุดรธานี</option>
+                                <option value="อุตรดิตถ์">อุตรดิตถ์</option>
+                                <option value="อุทัยธานี">อุทัยธานี</option>
+                                <option value="อุบลราชธานี">อุบลราชธานี</option>
+                            </select>
+                            <div class="radio-yn">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q8_yesno" id="q8_yes"
+                                        value="ใช่">
+                                    <label class="form-check-label" for="q8_yes">ใช่</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q8_yesno" id="q8_no"
+                                        value="ไม่ใช่">
+                                    <label class="form-check-label" for="q8_no">ไม่ใช่</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 9 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">9.</span>
+                        จำคำว่า "แมว, รถ, บ้าน" แล้วเขียนลงมาอีกครั้ง:
+                        <div class="answer-input d-flex flex-column gap-2">
+                            <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 1"
+                                style="width: 150px;">
+                            <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 2"
+                                style="width: 150px;">
+                            <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 3"
+                                style="width: 150px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 10 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">10.</span>
+                        100 - 7 =
+                        <div class="answer-input">
+                            <input type="number" class="form-control" name="q10" placeholder="คำตอบ" min="0" max="100"
+                                style="width: 100px;">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ข้อ 11 -->
+                <div class="question-container">
+                    <div class="question-text">
+                        <span class="question-number">11.</span>
+                        กรุณาเขียนประโยคที่มีความหมายอย่างน้อย 1 ประโยค:
+                        <div class="answer-input">
+                            <textarea class="form-control" name="q11" placeholder="เขียนประโยคที่นี่" rows="3"
+                                style="width: 100%;"></textarea>
+                            <div class="radio-yn">
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q11_yesno" id="q11_yes"
+                                        value="ใช่">
+                                    <label class="form-check-label" for="q11_yes">ใช่</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="radio" name="q11_yesno" id="q11_no"
+                                        value="ไม่ใช่">
+                                    <label class="form-check-label" for="q11_no">ไม่ใช่</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- ปุ่มนำทางและส่งข้อมูล -->
+                <div class="d-flex flex-column flex-md-row justify-content-between btn-section gap-3">
+                    <button type="button" class="btn btn-outline-secondary" id="prev-btn">ย้อนกลับ</button>
+                    <button type="button" class="btn btn-secondary" id="reset-btn">ล้างข้อมูล</button>
+                    <button type="submit" class="btn btn-primary" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal สำหรับแสดงผลคะแนน แบบใหม่เหมือนส่วนที่ 5 -->
+    <div class="modal fade" id="resultModal" tabindex="-1" aria-labelledby="resultModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="resultModalLabel">ผลการประเมิน</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="score-message">
+                        <p>คุณได้คะแนนรวม:</p>
+                    </div>
+                    <div class="modal-score" id="modalTotalScore">0</div>
+                    <p class="text-center text-muted">จากคะแนนเต็ม 11 คะแนน</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+                    <button type="button" class="btn btn-primary" id="modal-next-btn">ไปส่วนถัดไป</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // ฟังก์ชันช่วยตรวจสอบว่า field หรือ yes/no radio (suffix _yesno) มีการตอบหรือไม่
+            function isAnsweredField(name) {
+                // check alternate yes/no radio group first (e.g., q1_yesno)
+                const radioAlt = document.querySelector(`input[name="${name}_yesno"]:checked`);
+                if (radioAlt) return true;
+
+                // check any checked radio with the base name
+                const radioBase = document.querySelector(`input[name="${name}"]:checked`);
+                if (radioBase) return true;
+
+                const el = document.querySelector(`[name="${name}"]`);
+                if (!el) return false;
+                if (el.tagName === 'SELECT') return el.value.trim() !== '';
+                if (el.tagName === 'TEXTAREA') return el.value.trim() !== '';
+                if (el.type === 'number' || el.type === 'text') return String(el.value).trim() !== '';
+                return false;
+            }
+
+            // เพิ่มการฟอร์แมตช่องเวลา q1 เป็น ชั่วโมง:นาที โดยอัตโนมัติ (ใส่ ':' ตรงกลางขณะพิมพ์)
+            const q1input = document.querySelector('input[name="q1"]');
+            if (q1input) {
+                // ensure placeholder/attributes set
+                q1input.setAttribute('placeholder', 'ชั่วโมง:นาที');
+                q1input.setAttribute('maxlength', '5');
+                q1input.setAttribute('inputmode', 'numeric');
+
+                q1input.addEventListener('input', function (e) {
+                    const raw = this.value.replace(/\D/g, '').slice(0, 4); // keep digits only
+                    if (raw.length <= 2) {
+                        this.value = raw;
+                    } else {
+                        this.value = raw.slice(0, 2) + ':' + raw.slice(2);
+                    }
+                });
+
+                // on blur, normalize and constrain to valid ranges
+                q1input.addEventListener('blur', function () {
+                    let v = this.value;
+                    if (!v) return;
+                    const parts = v.split(':');
+                    let hh = (parts[0] || '').padStart(2, '0');
+                    let mm = (parts[1] || '').padStart(2, '0');
+                    let h = parseInt(hh, 10);
+                    let m = parseInt(mm, 10);
+                    if (isNaN(h)) h = 0;
+                    if (isNaN(m)) m = 0;
+                    if (h < 0) h = 0; if (h > 23) h = 23;
+                    if (m < 0) m = 0; if (m > 59) m = 59;
+                    this.value = String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+                });
+            }
+
+            // ฟังก์ชันตรวจสอบว่าทุกคำถามได้รับการตอบแล้วหรือไม่
+            function validateForm() {
+                // ข้อ 1: text หรือ yes/no
+                if (!isAnsweredField('q1')) return false;
+                // ข้อ 2
+                if (!isAnsweredField('q2')) return false;
+                // ข้อ 3 (สองช่อง)
+                const q3a = document.querySelector('input[name="q3a"]');
+                const q3b = document.querySelector('input[name="q3b"]');
+                if (!q3a || !q3b || !String(q3a.value).trim() || !String(q3b.value).trim()) return false;
+                // ข้อ 4: number หรือ yes/no
+                if (!isAnsweredField('q4')) return false;
+                // ข้อ 5 radio
+                if (!document.querySelector('input[name="q5"]:checked')) return false;
+                // ข้อ 6
+                if (!isAnsweredField('q6')) return false;
+                // ข้อ 7
+                if (!isAnsweredField('q7')) return false;
+                // ข้อ 8: select หรือ yes/no
+                if (!isAnsweredField('q8')) return false;
+                // ข้อ 9 (three text inputs share same name q9) - check at least one non-empty among them
+                const q9s = document.querySelectorAll('input[name="q9"]');
+                let q9ok = false;
+                q9s.forEach(i => { if (i && String(i.value).trim()) q9ok = true; });
+                if (!q9ok) return false;
+                // ข้อ 10
+                if (!isAnsweredField('q10')) return false;
+                // ข้อ 11: textarea or yes/no
+                if (!isAnsweredField('q11')) return false;
+
+                return true;
+            }
+
+            // ฟังก์ชันแสดงสถานะการกรอกข้อมูล
+            function updateSubmitButton() {
+                const submitBtn = document.getElementById('submit-btn');
+                if (validateForm()) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'บันทึกและไปส่วนถัดไป';
+                } else {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'กรุณาตอบคำถามทั้งหมด';
+                }
+            }
+
+            // ตรวจสอบทุกครั้งที่มีการกรอกข้อมูล
+            document.querySelectorAll('input, textarea, select').forEach(input => {
+                // use 'input' for text fields and 'change' for select; attach both safely
+                input.addEventListener('input', updateSubmitButton);
+                input.addEventListener('change', updateSubmitButton);
+            });
+
+            // ตรวจสอบทุกครั้งที่มีการเลือก radio button
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.addEventListener('change', updateSubmitButton);
+            });
+
+            // ตรวจสอบสถานะเริ่มต้น
+            updateSubmitButton();
+
+            // ปุ่มย้อนกลับไปยังส่วนก่อนหน้า
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                prevBtn.addEventListener('click', function () {
+                    window.location.href = 'part3.html';
+                });
+            }
+            // ปุ่มล้างข้อมูล
+            const resetBtn = document.getElementById('reset-btn');
+            if (resetBtn) {
+                resetBtn.addEventListener('click', function () {
+                    document.getElementById('section4-form').reset();
+                    // รีเซ็ตสถานะปุ่มส่ง
+                    updateSubmitButton();
+                });
+            }
+
+            // ส่งฟอร์ม -> คำนวณคะแนนสำหรับข้อที่กำหนด แล้วไป part5
+            document.getElementById('section4-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!validateForm()) {
+                    alert('กรุณาตอบคำถามทั้งหมดก่อนส่งแบบประเมิน');
+                    return;
+                }
+
+                // คำนวณคะแนนเฉพาะข้อที่ผู้ใช้ระบุให้ตรวจ (รวม Q1,Q4,Q5,Q6,Q7,Q8,Q11 ด้วย)
+                let score = 0;
+                let maxScore = 0;
+
+                // ข้อ 1: ถ้ามีการติ๊ก radio ใช่ ให้เป็นคะแนน
+                maxScore += 1;
+                const q1yesRadio = document.querySelector('input[name="q1_yesno"]:checked');
+                if (q1yesRadio && String(q1yesRadio.value).trim() === 'ใช่') {
+                    score += 1;
+                }
+
+                // ข้อ 4: ถ้ามีการติ๊ก radio ใช่ ให้เป็นคะแนน
+                maxScore += 1;
+                const q4yesRadio = document.querySelector('input[name="q4_yesno"]:checked');
+                if (q4yesRadio && String(q4yesRadio.value).trim() === 'ใช่') {
+                    score += 1;
+                }
+
+                // ข้อ 5: radio group name q5 (ค่าจะเป็น 'ใช่' / 'ไม่ใช่')
+                maxScore += 1;
+                const q5checked = document.querySelector('input[name="q5"]:checked');
+                if (q5checked && String(q5checked.value).trim() === 'ใช่') {
+                    score += 1;
+                }
+
+                // ข้อ 6: ตรวจสอบวันในสัปดาห์ (เทียบกับวันที่ปัจจุบัน เป็นภาษาไทย)
+                maxScore += 1;
+                const now = new Date();
+                const dayNames = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+                const todayDayThai = dayNames[now.getDay()];
+                const q6sel = document.querySelector('select[name="q6"]');
+                const q6val = q6sel ? String(q6sel.value).trim() : '';
+                if (q6val && q6val === todayDayThai) {
+                    score += 1;
+                }
+
+                // ข้อ 7: ตรวจสอบเดือน (เทียบกับเดือนปัจจุบัน เป็นภาษาไทย)
+                maxScore += 1;
+                const monthNames = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
+                const todayMonthThai = monthNames[now.getMonth()];
+                const q7sel = document.querySelector('select[name="q7"]');
+                const q7val = q7sel ? String(q7sel.value).trim() : '';
+                if (q7val && q7val === todayMonthThai) {
+                    score += 1;
+                }
+
+                // ข้อ 8: ถ้ามีการติ๊ก radio ใช่ ให้เป็นคะแนน
+                maxScore += 1;
+                const q8yesRadio = document.querySelector('input[name="q8_yesno"]:checked');
+                if (q8yesRadio && String(q8yesRadio.value).trim() === 'ใช่') {
+                    score += 1;
+                }
+
+                // ข้อ 11: textarea หรือ yes/no -> ถ้าติ๊กใช่ ให้เป็นคะแนน
+                maxScore += 1;
+                const q11yesRadio = document.querySelector('input[name="q11_yesno"]:checked');
+                if (q11yesRadio && String(q11yesRadio.value).trim() === 'ใช่') {
+                    score += 1;
+                }
+
+                // ข้อ 2: คำตอบที่ถูกต้องคือ 4
+                maxScore += 1;
+                const q2el = document.querySelector('input[name="q2"]');
+                const q2val = q2el ? String(q2el.value).trim() : '';
+                if (q2val === '4') {
+                    score += 1;
+                }
+
+                // ข้อ 3: ต้องตอบ q3a = 7 และ q3b = 11 ถึงจะได้ 1 คะแนน
+                maxScore += 1;
+                const q3a = document.querySelector('input[name="q3a"]');
+                const q3b = document.querySelector('input[name="q3b"]');
+                const q3aVal = q3a ? String(q3a.value).trim() : '';
+                const q3bVal = q3b ? String(q3b.value).trim() : '';
+                if (q3aVal === '7' && q3bVal === '11') {
+                    score += 1;
+                }
+
+                // ข้อ 9: 3 คำ ต้องตรงตามลำดับ "แมว", "รถ", "บ้าน" -> ทั้งหมดถูกให้ 1 คะแนน มิฉะนั้น 0
+                maxScore += 1;
+                const q9nodes = Array.from(document.querySelectorAll('input[name="q9"]'));
+                const q9expected = ['แมว', 'รถ', 'บ้าน'];
+                let allMatch = true;
+                for (let i = 0; i < q9expected.length; i++) {
+                    const node = q9nodes[i];
+                    const val = node ? String(node.value).trim() : '';
+                    if (val !== q9expected[i]) {
+                        allMatch = false;
+                        break;
+                    }
+                }
+                if (allMatch) {
+                    score += 1;
+                }
+
+                // ข้อ 10: ถูกต้องคือ 93
+                maxScore += 1;
+                const q10 = document.querySelector('input[name="q10"]');
+                const q10Val = q10 ? String(q10.value).trim() : '';
+                if (q10Val === '93') {
+                    score += 1;
+                }
+
+                // แสดงผลสรุปคะแนนใน modal ใหม่
+                document.getElementById('modalTotalScore').textContent = score;
+
+                // เปิด modal (Bootstrap)
+                const resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
+
+                // ไปต่อเมื่อกดปุ่ม 'ไปส่วนถัดไป'
+                const modalNextBtn = document.getElementById('modal-next-btn');
+                if (modalNextBtn) {
+                    modalNextBtn.onclick = function () {
+                        resultModal.hide();
+                        window.location.href = 'part5.html';
+                    };
+                }
+
+                resultModal.show();
+            });
+        });
+    </script>
+</body>
+
+</html>
