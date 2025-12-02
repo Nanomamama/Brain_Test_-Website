@@ -11,10 +11,8 @@
 
         body {
             font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
-            /* font-family: "Mitr", sans-serif; */
             background-color: #f8f9fa;
             line-height: 1.6;
-
         }
 
         .form-container {
@@ -23,7 +21,6 @@
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             padding: 30px;
             margin: 20px 0;
-
         }
 
         .section-header {
@@ -40,6 +37,14 @@
             border-radius: 8px;
             background-color: #ffffff;
             box-shadow: 0 0 6px rgba(0, 0, 0, 0.03);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .question-container.fade-in {
+            opacity: 1;
+            transform: translateY(0);
         }
 
         .question-number {
@@ -113,6 +118,18 @@
         .score-message {
             text-align: center;
             margin-bottom: 20px;
+        }
+
+         .question-container {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .question-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            
         }
     </style>
 </head>
@@ -375,14 +392,25 @@
                 <div class="question-container">
                     <div class="question-text">
                         <span class="question-number">9.</span>
-                        จำคำว่า "แมว, รถ, บ้าน" แล้วเขียนลงมาอีกครั้ง:
+                        จำคำว่า
+                        <span id="q9-sample" class="fw-bold ms-1">"แมว, รถ, บ้าน"</span>
+                        <button type="button" id="toggle-q9-words" class="btn btn-sm btn-outline-secondary ms-2" aria-expanded="true">ซ่อนคำตัวอย่าง</button>
+                        แล้วเขียนลงมาอีกครั้ง:
                         <div class="answer-input d-flex flex-column gap-2">
-                            <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 1"
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 1"
+                                    style="width: 150px;">
+                                </div>
+                                <div class="col-md-3">
+                                     <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 2"
                                 style="width: 150px;">
-                            <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 2"
+                                </div>
+                                <div class="col-md-3">
+                                    <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 3"
                                 style="width: 150px;">
-                            <input type="text" class="form-control" name="q9" placeholder="พิมพ์คำที่ 3"
-                                style="width: 150px;">
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -460,6 +488,33 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function () {
+            // เพิ่ม fade-in effect สำหรับแต่ละคำถาม
+            const questionContainers = document.querySelectorAll('.question-container');
+            
+            function animateQuestions() {
+                questionContainers.forEach((container, index) => {
+                    setTimeout(() => {
+                        container.classList.add('fade-in');
+                    }, index * 150); // ดีเลย์ 150ms ระหว่างแต่ละคำถาม
+                });
+            }
+            
+            // เรียกใช้ animation หลังจาก DOM โหลดเสร็จ
+            setTimeout(animateQuestions, 100);
+
+            // Toggle sample words for Q9 (show/hide)
+            (function() {
+                const q9Sample = document.getElementById('q9-sample');
+                const q9ToggleBtn = document.getElementById('toggle-q9-words');
+                if (!q9Sample || !q9ToggleBtn) return;
+                q9ToggleBtn.addEventListener('click', function () {
+                    const hidden = q9Sample.classList.toggle('d-none');
+                    // update aria and button text
+                    this.setAttribute('aria-expanded', String(!hidden));
+                    this.textContent = hidden ? 'แสดงคำตัวอย่าง' : 'ซ่อนคำตัวอย่าง';
+                });
+            })();
+
             // ฟังก์ชันช่วยตรวจสอบว่า field หรือ yes/no radio (suffix _yesno) มีการตอบหรือไม่
             function isAnsweredField(name) {
                 // check alternate yes/no radio group first (e.g., q1_yesno)

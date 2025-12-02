@@ -10,7 +10,6 @@
 
         body {
             font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
-            /* font-family: "Mitr", sans-serif; */
             background-color: #f8f9fa;
             line-height: 1.6;
         }
@@ -22,14 +21,12 @@
             margin: 20px 0;
             font-size: 1.25rem;
             font-weight: 800;
-            
         }
         .section-header {
             border-bottom: 2px solid #0d6efd;
             padding-bottom: 10px;
             margin-bottom: 20px;
             color: #0d6efd;
-            
         }
         .table th {
             background-color: #0d6efd;
@@ -51,6 +48,7 @@
             justify-content: space-between;
             margin-bottom: 10px;
             font-weight: bold;
+            font-size: 0.8rem;
         }
         .slider-container {
             padding: 0 15px;
@@ -61,12 +59,16 @@
             margin-top: 5px;
             min-height: 25px;
             color: #0d6efd;
+            padding: 5px;
+            background-color: #f0f8ff;
+            border-radius: 5px;
         }
         .btn-section {
             margin-top: 20px;
         }
         .form-range {
             width: 100%;
+            height: 10px;
         }
         .slider-labels {
             display: flex;
@@ -74,6 +76,68 @@
             margin-top: 5px;
             font-size: 0.85rem;
             color: #6c757d;
+        }
+
+        /* ปรับแต่งสไลด์ใหม่ */
+        .form-range::-webkit-slider-track {
+            background: linear-gradient(to right, #ff6b6b, #ffd166, #06d6a0, #118ab2, #073b4c);
+            border-radius: 10px;
+            height: 10px;
+        }
+        .form-range::-webkit-slider-thumb {
+            background-color: #0d6efd;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            height: 22px;
+            width: 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+        .form-range::-webkit-slider-thumb:hover {
+            background-color: #0b5ed7;
+            transform: scale(1.1);
+        }
+        .form-range::-moz-range-track {
+            background: linear-gradient(to right, #ff6b6b, #ffd166, #06d6a0, #118ab2, #073b4c);
+            border-radius: 10px;
+            height: 10px;
+            border: none;
+        }
+        .form-range::-moz-range-thumb {
+            background-color: #0d6efd;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            height: 22px;
+            width: 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+        .form-range::-moz-range-thumb:hover {
+            background-color: #0b5ed7;
+            transform: scale(1.1);
+        }
+
+        /* Fade-in animation สำหรับคำถาม */
+        .question-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .question-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* การ์ดที่มีเอฟเฟกต์ */
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
         }
     </style>
 </head>
@@ -134,7 +198,7 @@
                 col.className = 'col-12';
 
                 const card = document.createElement('div');
-                card.className = 'card p-3';
+                card.className = 'card p-3 question-card';
 
                 const row = document.createElement('div');
                 row.className = 'row align-items-center';
@@ -189,6 +253,19 @@
 
             // หลังจากสร้างสไลเดอร์แล้ว ให้เลือก elements
             const sliders = container.querySelectorAll('input[type="range"]');
+            const questionCards = container.querySelectorAll('.question-card');
+
+            // เพิ่ม fade-in effect สำหรับแต่ละการ์ด
+            function animateCards() {
+                questionCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('fade-in');
+                    }, index * 150); // ดีเลย์ 150ms ระหว่างแต่ละการ์ด
+                });
+            }
+
+            // เรียกใช้ animation หลังจาก DOM โหลดเสร็จ
+            setTimeout(animateCards, 100);
 
             function validateForm() {
                 // sliders มีค่าเริ่มต้นเสมอ จึงถือว่า valid

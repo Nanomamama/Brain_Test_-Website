@@ -10,7 +10,6 @@
 
         body {
             font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
-            /* font-family: "Mitr", sans-serif; */
             background-color: #f8f9fa;
             line-height: 1.6;
             font-size: 1.25rem;
@@ -35,6 +34,17 @@
             border-radius: 8px;
             background-color: #ffffff;
             box-shadow: 0 0 6px rgba(0,0,0,0.03);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+        .question-item.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .question-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
         }
         .question-number {
             font-weight: bold;
@@ -72,6 +82,31 @@
                 min-width: 100%;
             }
         }
+
+        /* Animation สำหรับปุ่ม */
+        .btn-animated {
+            transition: all 0.3s ease;
+        }
+        .btn-animated:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Animation สำหรับ modal */
+        .modal-content {
+            animation: modalFadeIn 0.5s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body>
@@ -85,9 +120,9 @@
                 <div id="question-container"></div>
 
                 <div class="d-flex flex-column flex-md-row justify-content-between btn-section gap-3">
-                    <button type="button" class="btn btn-outline-secondary" id="prev-btn">ย้อนกลับ</button>
-                    <button type="button" class="btn btn-secondary" id="reset-btn">ล้างข้อมูล</button>
-                    <button type="submit" class="btn btn-primary" id="submit-btn">ยืนยันข้อมูล</button>
+                    <button type="button" class="btn btn-outline-secondary btn-animated" id="prev-btn">ย้อนกลับ</button>
+                    <button type="button" class="btn btn-secondary btn-animated" id="reset-btn">ล้างข้อมูล</button>
+                    <button type="submit" class="btn btn-primary btn-animated" id="submit-btn">ยืนยันข้อมูล</button>
                 </div>
             </form>
         </div>
@@ -107,8 +142,8 @@
                     <p class="text-muted">จากคะแนนเต็ม 45 คะแนน</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
-                    <button type="button" class="btn btn-primary" id="modal-home-btn">กลับไปหน้าแรก</button>
+                    <!-- <button type="button" class="btn btn-secondary btn-animated" data-bs-dismiss="modal">ปิด</button> -->
+                    <button type="button" class="btn btn-primary btn-animated" id="modal-home-btn">สรุปผลการประเมินภาวะการทำงานของสมอง</button>
                 </div>
             </div>
         </div>
@@ -186,6 +221,22 @@
             questionDiv.appendChild(optionGroup);
             
             container.appendChild(questionDiv);
+        });
+
+        // เพิ่ม fade-in effect สำหรับแต่ละคำถาม
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionItems = document.querySelectorAll('.question-item');
+            
+            function animateQuestions() {
+                questionItems.forEach((item, index) => {
+                    setTimeout(() => {
+                        item.classList.add('fade-in');
+                    }, index * 100); // ดีเลย์ 100ms ระหว่างแต่ละคำถาม
+                });
+            }
+            
+            // เรียกใช้ animation หลังจาก DOM โหลดเสร็จ
+            setTimeout(animateQuestions, 100);
         });
 
         // คำนวณคะแนนรวมเมื่อส่งฟอร์ม

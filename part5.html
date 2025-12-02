@@ -11,7 +11,6 @@
 
         body {
             font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
-            /* font-family: "Mitr", sans-serif; */
             background-color: #f8f9fa;
             line-height: 1.6;
         }
@@ -38,6 +37,19 @@
             border-radius: 8px;
             background-color: #ffffff;
             box-shadow: 0 0 6px rgba(0,0,0,0.03);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+        }
+
+        .question-container.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .question-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
         }
 
         .question-number {
@@ -126,6 +138,31 @@
             font-size: 0.9rem;
             color: #6c757d;
             margin-top: 5px;
+        }
+
+        /* Animation สำหรับปุ่ม */
+        .btn-animated {
+            transition: all 0.3s ease;
+        }
+        .btn-animated:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        /* Animation สำหรับ modal */
+        .modal-content {
+            animation: modalFadeIn 0.5s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -603,9 +640,9 @@
                 </div>
 
                 <div class="d-flex flex-column flex-md-row justify-content-between btn-section gap-3">
-                    <button type="button" class="btn btn-outline-secondary" id="prev-btn">ย้อนกลับ</button>
-                    <button type="button" class="btn btn-secondary" id="reset-btn">ล้างข้อมูล</button>
-                    <button type="submit" class="btn btn-primary" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
+                    <button type="button" class="btn btn-outline-secondary btn-animated" id="prev-btn">ย้อนกลับ</button>
+                    <button type="button" class="btn btn-secondary btn-animated" id="reset-btn">ล้างข้อมูล</button>
+                    <button type="submit" class="btn btn-primary btn-animated" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
                 </div>
 
                 <div class="score-display" id="score-display"></div>
@@ -629,8 +666,8 @@
                     <p class="text-center text-muted">จากคะแนนเต็ม 25 คะแนน</p>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
-                    <button type="button" class="btn btn-primary" id="modal-next-btn">ไปส่วนถัดไป</button>
+                    <button type="button" class="btn btn-secondary btn-animated" data-bs-dismiss="modal">ปิด</button>
+                    <button type="button" class="btn btn-primary btn-animated" id="modal-next-btn">ไปส่วนถัดไป</button>
                 </div>
             </div>
         </div>
@@ -638,6 +675,22 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // เพิ่ม fade-in effect สำหรับแต่ละคำถาม
+        document.addEventListener('DOMContentLoaded', function() {
+            const questionContainers = document.querySelectorAll('.question-container');
+            
+            function animateQuestions() {
+                questionContainers.forEach((container, index) => {
+                    setTimeout(() => {
+                        container.classList.add('fade-in');
+                    }, index * 100); // ดีเลย์ 100ms ระหว่างแต่ละคำถาม
+                });
+            }
+            
+            // เรียกใช้ animation หลังจาก DOM โหลดเสร็จ
+            setTimeout(animateQuestions, 100);
+        });
+
         // คำนวณเมื่อส่งฟอร์ม และแสดง Modal
         document.getElementById('moca-form').addEventListener('submit', function (e) {
             e.preventDefault();

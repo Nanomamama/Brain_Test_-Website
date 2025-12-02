@@ -10,7 +10,6 @@
 
         body {
             font-family: 'TH Sarabun New', 'Sarabun', sans-serif;
-            /* font-family: "Mitr", sans-serif; */
             background-color: #f8f9fa;
             line-height: 1.6;
         }
@@ -49,6 +48,7 @@
             justify-content: space-between;
             margin-bottom: 10px;
             font-weight: bold;
+            font-size: 0.8rem;
         }
         .slider-container {
             padding: 0 15px;
@@ -59,12 +59,16 @@
             margin-top: 5px;
             min-height: 25px;
             color: #0d6efd;
+            padding: 5px;
+            background-color: #f0f8ff;
+            border-radius: 5px;
         }
         .btn-section {
             margin-top: 20px;
         }
         .form-range {
             width: 100%;
+            height: 10px;
         }
         .slider-labels {
             display: flex;
@@ -72,6 +76,104 @@
             margin-top: 5px;
             font-size: 0.85rem;
             color: #6c757d;
+        }
+
+        /* ปรับแต่งสไลด์ใหม่ */
+        .form-range::-webkit-slider-track {
+            background: linear-gradient(to right, #ff6b6b, #ffd166, #06d6a0);
+            border-radius: 10px;
+            height: 10px;
+        }
+        .form-range::-webkit-slider-thumb {
+            background-color: #0d6efd;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            height: 22px;
+            width: 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+        .form-range::-webkit-slider-thumb:hover {
+            background-color: #0b5ed7;
+            transform: scale(1.1);
+        }
+        .form-range::-moz-range-track {
+            background: linear-gradient(to right, #ff6b6b, #ffd166, #06d6a0);
+            border-radius: 10px;
+            height: 10px;
+            border: none;
+        }
+        .form-range::-moz-range-thumb {
+            background-color: #0d6efd;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            height: 22px;
+            width: 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: all 0.2s ease;
+        }
+        .form-range::-moz-range-thumb:hover {
+            background-color: #0b5ed7;
+            transform: scale(1.1);
+        }
+
+        /* Fade-in animation สำหรับคำถาม */
+        .question-card {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .question-card.fade-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* การ์ดที่มีเอฟเฟกต์ */
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        /* ปุ่มที่ปรับแต่งใหม่ */
+        .btn-custom {
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 10px 20px;
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #0d6efd, #0b5ed7);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(to right, #0b5ed7, #0a58ca);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+        }
+        .btn-secondary {
+            background: linear-gradient(to right, #6c757d, #5c636a);
+            border: none;
+        }
+        .btn-secondary:hover {
+            background: linear-gradient(to right, #5c636a, #565e64);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+        }
+        .btn-outline-secondary {
+            border: 2px solid #6c757d;
+            color: #6c757d;
+        }
+        .btn-outline-secondary:hover {
+            background-color: #6c757d;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
         }
     </style>
 </head>
@@ -88,9 +190,9 @@
 
                 <!-- ปุ่มนำทางและส่งข้อมูล -->
                 <div class="d-flex flex-column flex-md-row justify-content-between btn-section gap-3">
-                    <button type="button" class="btn btn-outline-secondary" id="prev-btn">ย้อนกลับ</button>
-                    <button type="button" class="btn btn-secondary" id="reset-btn">ล้างข้อมูล</button>
-                    <button type="submit" class="btn btn-primary" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
+                    <button type="button" class="btn btn-outline-secondary btn-custom" id="prev-btn">ย้อนกลับ</button>
+                    <button type="button" class="btn btn-secondary btn-custom" id="reset-btn">ล้างข้อมูล</button>
+                    <button type="submit" class="btn btn-primary btn-custom" id="submit-btn">บันทึกและไปส่วนถัดไป</button>
                 </div>
             </form>
         </div>
@@ -125,7 +227,7 @@
                 col.className = 'col-12';
 
                 const card = document.createElement('div');
-                card.className = 'card p-3';
+                card.className = 'card p-3 question-card';
 
                 const row = document.createElement('div');
                 row.className = 'row align-items-center';
@@ -179,6 +281,19 @@
             });
 
             const sliders = container.querySelectorAll('input[type="range"]');
+            const questionCards = container.querySelectorAll('.question-card');
+
+            // เพิ่ม fade-in effect สำหรับแต่ละการ์ด
+            function animateCards() {
+                questionCards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.classList.add('fade-in');
+                    }, index * 150); // ดีเลย์ 150ms ระหว่างแต่ละการ์ด
+                });
+            }
+
+            // เรียกใช้ animation หลังจาก DOM โหลดเสร็จ
+            setTimeout(animateCards, 100);
 
             function validateForm() { return true; }
 

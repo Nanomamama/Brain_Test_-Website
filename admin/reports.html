@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - รายงานสรุป</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #4cc9f0;
+            --warning-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+        }
+        
+        body {
+            font-family: 'Kanit', sans-serif;
+            background-color: #f5f7fb;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+        
+        .sidebar {
+            background: white;
+            height: 100vh;
+            position: fixed;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.03);
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        
+        .sidebar .nav-link {
+            color: var(--gray-color);
+            padding: 12px 20px;
+            margin: 5px 0;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .sidebar .nav-link i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .page-title {
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+            font-size: 1.75rem;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+            background: white;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-weight: 600;
+            padding: 15px 20px;
+            border-radius: 12px 12px 0 0 !important;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 25px 15px;
+        }
+        
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 10px 0;
+            color: var(--primary-color);
+        }
+        
+        .stat-card .label {
+            font-size: 0.9rem;
+            color: var(--gray-color);
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+            opacity: 0.8;
+        }
+        
+        .btn-custom {
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-view {
+            background-color: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+            border: none;
+        }
+        
+        .btn-view:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 10px;
+        }
+        
+        .table th {
+            border-top: none;
+            font-weight: 600;
+            color: var(--secondary-color);
+            background-color: #f8f9fa;
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        .delay-1 { animation-delay: 0.1s; opacity: 0; }
+        .delay-2 { animation-delay: 0.2s; opacity: 0; }
+        .delay-3 { animation-delay: 0.3s; opacity: 0; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                text-align: center;
+            }
+            
+            .sidebar .nav-link span {
+                display: none;
+            }
+            
+            .sidebar .nav-link i {
+                margin-right: 0;
+                font-size: 1.2rem;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+        
+        /* Chart Containers */
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+        
+        .insight-card {
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .insight-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: white;
+        }
+        
+        .trend-up {
+            color: #28a745;
+        }
+        
+        .trend-down {
+            color: #dc3545;
+        }
+        
+        .export-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="fas fa-brain me-2"></i>Admin Panel
+            </a>
+            
+            <!-- <div class="d-flex align-items-center">
+                <div class="dropdown">
+                    <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" data-bs-toggle="dropdown">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=4361ee&color=fff" class="user-avatar me-2">
+                        <span>ผู้ดูแลระบบ</span>
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>โปรไฟล์</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog me-2"></i>การตั้งค่า</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#"><i class="fas fa-sign-out-alt me-2"></i>ออกจากระบบ</a></li>
+                    </ul>
+                </div>
+            </div> -->
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 sidebar p-3">
+                <div class="d-flex flex-column">
+                    <ul class="nav nav-pills flex-column">
+                        <li class="nav-item">
+                            <a href="dashboard.html" class="nav-link">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="users.html" class="nav-link">
+                                <i class="fas fa-users"></i>
+                                <span>ผู้ใช้งานทั้งหมด</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="reports.html" class="nav-link active">
+                                <i class="fas fa-chart-bar"></i>
+                                <span>รายงานสรุป</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 main-content">
+                <h1 class="page-title">รายงานสรุป</h1>
+                
+                <!-- Filter Section -->
+                <div class="filter-section">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <label class="form-label">ช่วงเวลา</label>
+                            <select class="form-select" id="timeRange">
+                                <option value="7days">7 วันที่ผ่านมา</option>
+                                <option value="30days" selected>30 วันที่ผ่านมา</option>
+                                <option value="90days">90 วันที่ผ่านมา</option>
+                                <option value="1year">1 ปีที่ผ่านมา</option>
+                                <option value="all">ทั้งหมด</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">ประเภทรายงาน</label>
+                            <select class="form-select" id="reportType">
+                                <option value="overview" selected>ภาพรวม</option>
+                                <option value="detailed">รายละเอียด</option>
+                                <option value="comparison">เปรียบเทียบ</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">กลุ่มผู้ใช้</label>
+                            <select class="form-select" id="userGroup">
+                                <option value="all" selected>ผู้ใช้ทั้งหมด</option>
+                                <option value="completed">ผู้ใช้ที่ทำแบบประเมินเสร็จ</option>
+                                <option value="incomplete">ผู้ใช้ที่ยังไม่เสร็จ</option>
+                                <option value="review">ผู้ใช้ที่รอตรวจสอบ</option>
+                            </select>
+                        </div>
+                        <!-- <div class="col-md-3 d-flex align-items-end">
+                            <button class="btn btn-primary w-100" id="generateReport">
+                                <i class="fas fa-sync-alt me-2"></i>สร้างรายงาน
+                            </button>
+                        </div> -->
+                    </div>
+                </div>
+                
+                <!-- Statistics Cards -->
+                <div class="row">
+                    <div class="col-md-3 fade-in">
+                        <div class="card stat-card">
+                            <i class="fas fa-users"></i>
+                            <div class="number">142</div>
+                            <div class="label">ผู้ใช้งานทั้งหมด</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 fade-in delay-1">
+                        <div class="card stat-card">
+                            <i class="fas fa-clipboard-check"></i>
+                            <div class="number">128</div>
+                            <div class="label">แบบประเมินที่เสร็จสมบูรณ์</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 fade-in delay-2">
+                        <div class="card stat-card">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="number">72%</div>
+                            <div class="label">อัตราการตอบแบบประเมิน</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3 fade-in delay-3">
+                        <div class="card stat-card">
+                            <i class="fas fa-star"></i>
+                            <div class="number">7.2/10</div>
+                            <div class="label">คะแนนเฉลี่ยรวม</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row 1 -->
+                <div class="row mt-4">
+                    <div class="col-md-8 fade-in">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span>คะแนนเฉลี่ยแต่ละส่วน</span>
+                                <div class="btn-group">
+                                    <button class="btn btn-sm btn-outline-secondary active">คะแนนเฉลี่ย</button>
+                                    <button class="btn btn-sm btn-outline-secondary">จำนวนผู้ตอบ</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="averageScoresChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-4 fade-in delay-1">
+                        <div class="card">
+                            <div class="card-header">
+                                <span>การกระจายคะแนนรวม</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="scoreDistributionChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Charts Row 2 -->
+                <div class="row mt-4">
+                    <div class="col-md-6 fade-in">
+                        <div class="card">
+                            <div class="card-header">
+                                <span>แนวโน้มการส่งแบบประเมิน</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="submissionTrendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 fade-in delay-1">
+                        <div class="card">
+                            <div class="card-header">
+                                <span>เปรียบเทียบคะแนนตามกลุ่มอายุ</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container">
+                                    <canvas id="ageGroupChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Insights Section -->
+                <div class="row mt-4">
+                    <div class="col-12 fade-in delay-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <span>ข้อมูลเชิงลึก (Insights)</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="insight-card d-flex align-items-center">
+                                            <div class="insight-icon bg-primary">
+                                                <i class="fas fa-lightbulb"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">ส่วนที่ 4 มีคะแนนเฉลี่ยต่ำที่สุด</h6>
+                                                <p class="mb-0 text-muted">แบบประเมินสติปัญญาเบื้องต้นมีคะแนนเฉลี่ย 6.3/10 ซึ่งต่ำกว่าค่าเฉลี่ยรวม</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="insight-card d-flex align-items-center">
+                                            <div class="insight-icon bg-success">
+                                                <i class="fas fa-chart-line"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">อัตราการตอบเพิ่มขึ้น 12%</h6>
+                                                <p class="mb-0 text-muted">เมื่อเทียบกับเดือนที่แล้ว มีผู้ใช้งานทำแบบประเมินเพิ่มขึ้น 12%</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <div class="insight-card d-flex align-items-center">
+                                            <div class="insight-icon bg-warning">
+                                                <i class="fas fa-exclamation-triangle"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">14% ของผู้ใช้มีคะแนนต่ำกว่าเกณฑ์</h6>
+                                                <p class="mb-0 text-muted">20 คนจาก 142 คน มีคะแนนรวมต่ำกว่า 30/60 ควรให้คำแนะนำเพิ่มเติม</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="insight-card d-flex align-items-center">
+                                            <div class="insight-icon bg-info">
+                                                <i class="fas fa-user-clock"></i>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-1">กลุ่มอายุ 40-50 ปี มีคะแนนสูงสุด</h6>
+                                                <p class="mb-0 text-muted">กลุ่มอายุ 40-50 ปี มีคะแนนเฉลี่ย 7.8/10 สูงกว่ากลุ่มอื่นๆ</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Statistics Table -->
+                <div class="row mt-4">
+                    <div class="col-12 fade-in delay-3">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <span>สถิติรายส่วน</span>
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-download me-1"></i> ส่งออกข้อมูล
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>ส่วน</th>
+                                                <th>คะแนนเฉลี่ย</th>
+                                                <th>คะแนนสูงสุด</th>
+                                                <th>คะแนนต่ำสุด</th>
+                                                <th>จำนวนผู้ตอบ</th>
+                                                <th>อัตราการตอบ</th>
+                                                <th>แนวโน้ม</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>ส่วนที่ 1: ข้อมูลส่วนตัว</td>
+                                                <td>7.2</td>
+                                                <td>10</td>
+                                                <td>3</td>
+                                                <td>142</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2">
+                                                            <div class="progress-bar bg-success" style="width: 95%"></div>
+                                                        </div>
+                                                        <span>95%</span>
+                                                    </div>
+                                                </td>
+                                                <td><span class="trend-up"><i class="fas fa-arrow-up"></i> 2%</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>ส่วนที่ 2: ความคิดเห็นเกี่ยวกับภาวะสมองเสื่อม</td>
+                                                <td>6.8</td>
+                                                <td>10</td>
+                                                <td>2</td>
+                                                <td>138</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2">
+                                                            <div class="progress-bar bg-success" style="width: 92%"></div>
+                                                        </div>
+                                                        <span>92%</span>
+                                                    </div>
+                                                </td>
+                                                <td><span class="trend-up"><i class="fas fa-arrow-up"></i> 5%</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>ส่วนที่ 3: สภาพแวดล้อมและการสนับสนุน</td>
+                                                <td>7.5</td>
+                                                <td>10</td>
+                                                <td>4</td>
+                                                <td>135</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2">
+                                                            <div class="progress-bar bg-info" style="width: 90%"></div>
+                                                        </div>
+                                                        <span>90%</span>
+                                                    </div>
+                                                </td>
+                                                <td><span class="trend-down"><i class="fas fa-arrow-down"></i> 1%</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>ส่วนที่ 4: แบบประเมินสติปัญญาเบื้องต้น</td>
+                                                <td>6.3</td>
+                                                <td>9</td>
+                                                <td>2</td>
+                                                <td>128</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2">
+                                                            <div class="progress-bar bg-warning" style="width: 85%"></div>
+                                                        </div>
+                                                        <span>85%</span>
+                                                    </div>
+                                                </td>
+                                                <td><span class="trend-up"><i class="fas fa-arrow-up"></i> 3%</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>ส่วนที่ 5: แบบประเมินการรู้คิด</td>
+                                                <td>7.1</td>
+                                                <td>10</td>
+                                                <td>3</td>
+                                                <td>130</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2">
+                                                            <div class="progress-bar bg-info" style="width: 87%"></div>
+                                                        </div>
+                                                        <span>87%</span>
+                                                    </div>
+                                                </td>
+                                                <td><span class="trend-up"><i class="fas fa-arrow-up"></i> 4%</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td>ส่วนที่ 6: แบบประเมินการจดจำ</td>
+                                                <td>6.5</td>
+                                                <td>10</td>
+                                                <td>1</td>
+                                                <td>125</td>
+                                                <td>
+                                                    <div class="d-flex align-items-center">
+                                                        <div class="progress flex-grow-1 me-2">
+                                                            <div class="progress-bar bg-warning" style="width: 83%"></div>
+                                                        </div>
+                                                        <span>83%</span>
+                                                    </div>
+                                                </td>
+                                                <td><span class="trend-down"><i class="fas fa-arrow-down"></i> 2%</span></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Export Section -->
+                <div class="export-section fade-in">
+                    <h5 class="mb-3">ส่งออกรายงาน</h5>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-file-pdf fa-2x text-danger mb-3"></i>
+                                    <h6>รายงาน PDF</h6>
+                                    <p class="text-muted small">ส่งออกรายงานในรูปแบบ PDF สำหรับการพิมพ์หรือเก็บรักษา</p>
+                                    <button class="btn btn-outline-danger btn-sm">
+                                        <i class="fas fa-download me-1"></i> ดาวน์โหลด
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-file-excel fa-2x text-success mb-3"></i>
+                                    <h6>ข้อมูล Excel</h6>
+                                    <p class="text-muted small">ส่งออกข้อมูลดิบในรูปแบบ Excel สำหรับการวิเคราะห์เพิ่มเติม</p>
+                                    <button class="btn btn-outline-success btn-sm">
+                                        <i class="fas fa-download me-1"></i> ดาวน์โหลด
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <div class="card h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-chart-bar fa-2x text-primary mb-3"></i>
+                                    <h6>ภาพรวมกราฟ</h6>
+                                    <p class="text-muted small">ส่งออกกราฟและแผนภูมิในรูปแบบภาพสำหรับนำเสนอ</p>
+                                    <button class="btn btn-outline-primary btn-sm">
+                                        <i class="fas fa-download me-1"></i> ดาวน์โหลด
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // ฟังก์ชันสร้างกราฟ
+        function initCharts() {
+            // Average Scores Chart
+            const averageScoresCtx = document.getElementById('averageScoresChart').getContext('2d');
+            new Chart(averageScoresCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['ส่วนที่ 1', 'ส่วนที่ 2', 'ส่วนที่ 3', 'ส่วนที่ 4', 'ส่วนที่ 5', 'ส่วนที่ 6'],
+                    datasets: [{
+                        label: 'คะแนนเฉลี่ย',
+                        data: [7.2, 6.8, 7.5, 6.3, 7.1, 6.5],
+                        backgroundColor: [
+                            'rgba(67, 97, 238, 0.7)',
+                            'rgba(76, 201, 240, 0.7)',
+                            'rgba(72, 149, 239, 0.7)',
+                            'rgba(58, 12, 163, 0.7)',
+                            'rgba(247, 37, 133, 0.7)',
+                            'rgba(106, 76, 235, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(67, 97, 238, 1)',
+                            'rgba(76, 201, 240, 1)',
+                            'rgba(72, 149, 239, 1)',
+                            'rgba(58, 12, 163, 1)',
+                            'rgba(247, 37, 133, 1)',
+                            'rgba(106, 76, 235, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: {
+                                display: true,
+                                text: 'คะแนนเฉลี่ย'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `คะแนนเฉลี่ย: ${context.parsed.y}/10`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Score Distribution Chart
+            const scoreDistributionCtx = document.getElementById('scoreDistributionChart').getContext('2d');
+            new Chart(scoreDistributionCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['ดีมาก (45-60)', 'ปานกลาง (30-44)', 'ต้องปรับปรุง (0-29)'],
+                    datasets: [{
+                        data: [68, 52, 22],
+                        backgroundColor: [
+                            'rgba(76, 201, 240, 0.7)',
+                            'rgba(67, 97, 238, 0.7)',
+                            'rgba(247, 37, 133, 0.7)'
+                        ],
+                        borderColor: [
+                            'rgba(76, 201, 240, 1)',
+                            'rgba(67, 97, 238, 1)',
+                            'rgba(247, 37, 133, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = Math.round((value / total) * 100);
+                                    return `${label}: ${value} คน (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Submission Trend Chart
+            const submissionTrendCtx = document.getElementById('submissionTrendChart').getContext('2d');
+            new Chart(submissionTrendCtx, {
+                type: 'line',
+                data: {
+                    labels: ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.'],
+                    datasets: [{
+                        label: 'จำนวนผู้ส่งแบบประเมิน',
+                        data: [18, 22, 25, 28, 32, 35],
+                        borderColor: 'rgba(67, 97, 238, 1)',
+                        backgroundColor: 'rgba(67, 97, 238, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'จำนวนผู้ส่ง'
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Age Group Chart
+            const ageGroupCtx = document.getElementById('ageGroupChart').getContext('2d');
+            new Chart(ageGroupCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['20-30 ปี', '31-40 ปี', '41-50 ปี', '51-60 ปี', '61 ปีขึ้นไป'],
+                    datasets: [
+                        {
+                            label: 'คะแนนเฉลี่ย',
+                            data: [6.8, 7.2, 7.8, 7.1, 6.5],
+                            backgroundColor: 'rgba(67, 97, 238, 0.7)',
+                            borderColor: 'rgba(67, 97, 238, 1)',
+                            borderWidth: 1
+                        },
+                        {
+                            label: 'จำนวนผู้ตอบ',
+                            data: [25, 38, 42, 28, 9],
+                            backgroundColor: 'rgba(76, 201, 240, 0.7)',
+                            borderColor: 'rgba(76, 201, 240, 1)',
+                            borderWidth: 1,
+                            type: 'line',
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 10,
+                            title: {
+                                display: true,
+                                text: 'คะแนนเฉลี่ย'
+                            }
+                        },
+                        y1: {
+                            position: 'right',
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'จำนวนผู้ตอบ'
+                            },
+                            grid: {
+                                drawOnChartArea: false
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // ฟังก์ชันอัพเดตรายงานตามตัวกรอง
+        function updateReport() {
+            const timeRange = document.getElementById('timeRange').value;
+            const reportType = document.getElementById('reportType').value;
+            const userGroup = document.getElementById('userGroup').value;
+            
+            // ในทางปฏิบัติที่นี่จะมีการเรียก API หรือประมวลผลข้อมูลใหม่
+            // แต่สำหรับตัวอย่างนี้เราจะแสดง alert แทน
+            alert(`กำลังสร้างรายงาน...\nช่วงเวลา: ${timeRange}\nประเภท: ${reportType}\nกลุ่มผู้ใช้: ${userGroup}`);
+            
+            // อัพเดตข้อมูลสถิติตามตัวกรอง (ตัวอย่าง)
+            document.querySelectorAll('.stat-card .number').forEach((el, index) => {
+                const currentValue = parseFloat(el.textContent);
+                let newValue;
+                
+                switch(index) {
+                    case 0: // ผู้ใช้งานทั้งหมด
+                        newValue = timeRange === '7days' ? 28 : 
+                                  timeRange === '30days' ? 142 : 
+                                  timeRange === '90days' ? 385 : 
+                                  timeRange === '1year' ? 1240 : 142;
+                        break;
+                    case 1: // แบบประเมินที่เสร็จสมบูรณ์
+                        newValue = timeRange === '7days' ? 25 : 
+                                  timeRange === '30days' ? 128 : 
+                                  timeRange === '90days' ? 352 : 
+                                  timeRange === '1year' ? 1150 : 128;
+                        break;
+                    case 2: // อัตราการตอบแบบประเมิน
+                        newValue = timeRange === '7days' ? '89%' : 
+                                  timeRange === '30days' ? '72%' : 
+                                  timeRange === '90days' ? '68%' : 
+                                  timeRange === '1year' ? '71%' : '72%';
+                        break;
+                    case 3: // คะแนนเฉลี่ยรวม
+                        newValue = timeRange === '7days' ? '7.5/10' : 
+                                  timeRange === '30days' ? '7.2/10' : 
+                                  timeRange === '90days' ? '7.0/10' : 
+                                  timeRange === '1year' ? '7.1/10' : '7.2/10';
+                        break;
+                }
+                
+                el.textContent = newValue;
+            });
+        }
+
+        // เริ่มต้นเมื่อโหลดหน้าเว็บ
+        document.addEventListener('DOMContentLoaded', function() {
+            // เริ่มต้นกราฟ
+            initCharts();
+            
+            // เพิ่ม event listener สำหรับปุ่มสร้างรายงาน
+            document.getElementById('generateReport').addEventListener('click', updateReport);
+            
+            // เพิ่ม event listener สำหรับการเปลี่ยนตัวกรอง
+            document.getElementById('timeRange').addEventListener('change', updateReport);
+            document.getElementById('reportType').addEventListener('change', updateReport);
+            document.getElementById('userGroup').addEventListener('change', updateReport);
+        });
+    </script>
+</body>
+</html>
